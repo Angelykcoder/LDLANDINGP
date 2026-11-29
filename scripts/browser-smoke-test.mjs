@@ -243,7 +243,20 @@ try {
     title: document.title,
     heading: document.querySelector("h1")?.textContent.trim(),
     status: document.querySelector(".content-page__status")?.textContent.trim(),
+    cardCount: document.querySelectorAll(".article-card").length,
     homeLink: document.querySelector('.content-page__back')?.getAttribute("href"),
+    scrollWidth: document.documentElement.scrollWidth,
+    viewport: document.documentElement.clientWidth
+  })`);
+
+  await client.send("Page.navigate", { url: `${baseUrl}/articulos/innovacion-tecnologica-educacion/` });
+  await delay(250);
+  const pillarArticle = await evaluate(client, `({
+    h1Count: document.querySelectorAll("h1").length,
+    sectionCount: document.querySelectorAll(".article__body section").length,
+    internalArticleLinks: [...document.querySelectorAll('.article__body a[href^="../"]')].length,
+    planLinks: document.querySelectorAll('a[href="../../#planes"]').length,
+    imageLoaded: document.querySelector('.article__hero img')?.complete && document.querySelector('.article__hero img')?.naturalWidth > 0,
     scrollWidth: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth
   })`);
@@ -297,9 +310,15 @@ try {
     || !["form-name", "bot-field", "nombre", "correo", "institucion", "mensaje"].every((name) => siteChecks.netlifyForm.namedFields.includes(name))
     || !siteChecks.netlifyForm.invalidWhenEmpty
     || articles.heading !== "Artículos y recursos"
-    || articles.status !== "Próximamente"
     || articles.homeLink !== "../"
     || articles.scrollWidth > articles.viewport
+    || articles.cardCount !== 8
+    || pillarArticle.h1Count !== 1
+    || pillarArticle.sectionCount < 9
+    || pillarArticle.internalArticleLinks < 7
+    || pillarArticle.planLinks !== 2
+    || !pillarArticle.imageLoaded
+    || pillarArticle.scrollWidth > pillarArticle.viewport
     || thanks.heading !== "Recibimos tu consulta"
     || thanks.robots !== "noindex, follow"
     || thanks.homeLink !== "../"
@@ -309,7 +328,7 @@ try {
     || client.errors.length
   ) exitCode = 1;
   if (failures.length) exitCode = 1;
-  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, articles, thanks, notFound, consoleErrors: client.errors }, null, 2));
+  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, articles, pillarArticle, thanks, notFound, consoleErrors: client.errors }, null, 2));
   client.socket.close();
 } finally {
   chrome.kill();
