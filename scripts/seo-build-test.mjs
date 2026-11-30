@@ -7,6 +7,10 @@ import { articles } from "../content/articles.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const buildScript = join(root, "scripts", "build.mjs");
 const testUrl = "https://example.com";
+const readBlogHtml = (...parts) => new TextDecoder("utf-8", { fatal: true })
+  .decode(readFileSync(join(root, "dist", "articulos", ...parts, "index.html")));
+const hasDamagedText = (html) => /\uFFFD|Ã[\u0080-\u00BF]|Â[\u0080-\u00BF]|â€/u.test(html)
+  || /\p{L}\?\p{L}/u.test(html.replace(/<[^>]+>/g, " "));
 
 const runBuild = (env) => {
   const result = spawnSync(process.execPath, [buildScript], {
@@ -27,7 +31,7 @@ const assert = (condition, message) => {
 try {
   runBuild({ ...process.env, SITE_URL: testUrl });
   const html = readFileSync(join(root, "dist", "index.html"), "utf8");
-  const articlesHtml = readFileSync(join(root, "dist", "articulos", "index.html"), "utf8");
+  const articlesHtml = readBlogHtml();
   const robots = readFileSync(join(root, "dist", "robots.txt"), "utf8");
   const sitemap = readFileSync(join(root, "dist", "sitemap.xml"), "utf8");
 
@@ -41,15 +45,25 @@ try {
   assert(articlesHtml.includes('property="og:url" content="https://example.com/articulos/"'), "La página de artículos genera og:url absoluto.");
   assert(sitemap.includes("<loc>https://example.com/articulos/</loc>"), "El sitemap contiene la página de artículos.");
   assert(articles.length === 8, "El manifiesto editorial contiene ocho artículos.");
+  assert(articlesHtml.includes('<meta charset="utf-8">') && (articlesHtml.match(/>Leer artículo<\/a>/g) || []).length === articles.length && !hasDamagedText(articlesHtml), "El índice conserva sus ocho enlaces acentuados en UTF-8.");
+  assert(articlesHtml.includes("img/waled-logo-vertical-color.png"), "El índice usa el logo original de WALED Innovations.");
+  for (const [filename, size] of [[ "blog-favicon-16.png", 16 ], [ "blog-favicon-32.png", 32 ], [ "blog-favicon-48.png", 48 ], [ "blog-apple-touch-icon.png", 180 ]]) {
+    const image = readFileSync(join(root, "dist", "assets", "icons", filename));
+    assert(articlesHtml.includes(filename) && image.readUInt32BE(16) === size && image.readUInt32BE(20) === size, `${filename} se publica y tiene las dimensiones declaradas.`);
+  }
+  const ico = readFileSync(join(root, "dist", "assets", "icons", "blog-favicon.ico"));
+  assert(articlesHtml.includes("blog-favicon.ico") && ico.readUInt16LE(4) === 3, "El ICO del blog contiene las tres resoluciones.");
   articles.forEach((article) => {
-    const articleWords = [...article.intro, ...article.sections.flatMap((section) => section.paragraphs), ...(article.extraSections || []).flatMap((section) => section.paragraphs), ...(article.closing?.paragraphs || [])]
+    const sections = [...article.sections, ...(article.extraSections || []), article.closing].filter(Boolean);
+    const articleWords = [...article.intro, ...sections.flatMap((section) => [...(section.steps || []), ...section.paragraphs])]
       .join(" ").replace(/<[^>]*>/g, " ").trim().split(/\s+/).length;
-    const articleHtml = readFileSync(join(root, "dist", "articulos", article.slug, "index.html"), "utf8");
+    const articleHtml = readBlogHtml(article.slug);
     const articleUrl = `https://example.com/articulos/${article.slug}/`;
     assert(articleHtml.includes(`<link rel="canonical" href="${articleUrl}">`), `${article.slug} genera canonical absoluto.`);
     assert(articleHtml.includes('property="og:type" content="article"') && articleHtml.includes(`property="og:url" content="${articleUrl}"`), `${article.slug} genera Open Graph de artículo.`);
     assert(articleHtml.includes('"@type":"BlogPosting"') && articleHtml.includes('"@type":"BreadcrumbList"'), `${article.slug} genera datos estructurados.`);
     assert((articleHtml.match(/<h1\b/g) || []).length === 1, `${article.slug} conserva un H1 único.`);
+    assert(articleHtml.includes('<meta charset="utf-8">') && articleHtml.includes(">Todos los artículos</a>") && !hasDamagedText(articleHtml), `${article.slug} conserva sus textos en UTF-8.`);
     assert(articleHtml.includes('href="../../#planes"'), `${article.slug} enlaza a los planes reales.`);
     assert(sitemap.includes(`<loc>${articleUrl}</loc>`), `${article.slug} está incluido en el sitemap.`);
     assert(articleWords >= 900 && articleWords <= 1400, `${article.slug} conserva profundidad editorial de 900 a 1,400 palabras.`);

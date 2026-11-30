@@ -1,3 +1,4 @@
+import { articles as blogArticles } from "../content/articles.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -237,48 +238,54 @@ try {
     };
   })()`);
 
-  await client.send("Page.navigate", { url: `${baseUrl}/articulos/` });
-  await delay(250);
-  const articles = await evaluate(client, `({
-    title: document.title,
-    heading: document.querySelector("h1")?.textContent.trim(),
-    status: document.querySelector(".content-page__status")?.textContent.trim(),
-    cardCount: document.querySelectorAll(".article-card").length,
-    responsiveImages: [...document.querySelectorAll(".article-card img")].every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
-    firstImageLoaded: document.querySelector(".article-card img")?.naturalWidth > 0,
-    homeLink: document.querySelector('.content-page__back')?.getAttribute("href"),
-    scrollWidth: document.documentElement.scrollWidth,
-    viewport: document.documentElement.clientWidth
-  })`);
 
-  await client.send("Page.navigate", { url: `${baseUrl}/articulos/innovacion-tecnologica-educacion/` });
-  await delay(250);
-  const pillarArticle = await evaluate(client, `({
-    h1Count: document.querySelectorAll("h1").length,
-    sectionCount: document.querySelectorAll(".article__body section").length,
-    internalArticleLinks: [...document.querySelectorAll('.article__body a[href^="../"]')].length,
-    planLinks: document.querySelectorAll('a[href="../../#planes"]').length,
-    imageLoaded: document.querySelector('.article__hero img')?.complete && document.querySelector('.article__hero img')?.naturalWidth > 0,
-    scrollWidth: document.documentElement.scrollWidth,
-    viewport: document.documentElement.clientWidth
-  })`);
-
-  await client.send("Page.navigate", { url: `${baseUrl}/articulos/google-workspace-para-docentes/` });
-  await delay(250);
-  const classroomVideo = await evaluate(client, `(() => {
-    const player = document.querySelector(".article-video__player");
-    if (!player) return null;
-    const before = !player.hidden && !player.querySelector("iframe")
-      && !performance.getEntriesByType("resource").some(({ name }) => new URL(name).origin !== location.origin);
-    player.querySelector(".video-consent__load")?.click();
-    const iframe = player.querySelector("iframe");
-    const loaded = iframe?.src.startsWith("https://www.youtube-nocookie.com/embed/iAxIAK0i0DI")
-      && iframe.title.includes("Google Classroom");
-    player.querySelector(".video-consent__close")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    const restored = !player.querySelector("iframe")
-      && document.activeElement === player.querySelector(".video-consent__load");
-    return { before, loaded, restored, fits: document.documentElement.scrollWidth === document.documentElement.clientWidth };
-  })()`);
+  const blogPages = [];
+  for (const width of [320, 1440]) {
+    await client.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
+    for (const path of ["", ...blogArticles.map(({ slug }) => `${slug}/`)]) {
+      await client.send("Page.navigate", { url: `${baseUrl}/articulos/${path}` });
+      await delay(250);
+      const page = await evaluate(client, `(async () => {
+        const images = [...document.images];
+        for (const image of images) image.loading = "eager";
+        const imagesLoaded = (await Promise.allSettled(images.map((image) => image.decode())))
+          .every((result) => result.status === "fulfilled");
+        const icons = [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')];
+        const iconsAvailable = (await Promise.all(icons.map((icon) => fetch(icon.href))))
+          .every((response) => response.ok && response.headers.get("content-type")?.startsWith("image/"));
+        const links = [...document.querySelectorAll('main a[href]')].filter((link) => new URL(link.href).origin === location.origin);
+        const linkTargets = [...new Set(links.map((link) => link.href.split("#")[0]))];
+        const linksAvailable = (await Promise.all(linkTargets.map((url) => fetch(url))))
+          .every((response) => response.ok);
+        const video = document.querySelector(".article-video iframe");
+        const cardLinks = [...document.querySelectorAll(".article-card__link")];
+        const viewport = document.documentElement.clientWidth;
+        return {
+          encoding: document.characterSet,
+          h1: document.querySelectorAll("h1").length,
+          cardCount: cardLinks.length,
+          labels: cardLinks.every((link) => link.textContent.trim() === "Leer artículo"),
+          responsiveImages: [...document.querySelectorAll(".article-card img")].every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
+          altText: images.filter((image) => image.closest("main")).every((image) => image.alt.trim()),
+          imagesLoaded, iconsAvailable, iconCount: icons.length, linksAvailable,
+          logo: document.querySelector(".blog-header img")?.getAttribute("src").endsWith("/img/waled-logo-vertical-color.png"),
+          fits: document.documentElement.scrollWidth === viewport,
+          video: video ? video.loading === "lazy" && video.src === "https://www.youtube-nocookie.com/embed/iAxIAK0i0DI"
+            && video.title.includes("Google Classroom") && video.getBoundingClientRect().right <= viewport
+            && !document.querySelector(".video-consent__load") : null,
+          back: document.querySelector(".article__back")?.getAttribute("href"),
+          planLinks: document.querySelectorAll('.article-cta a[href="../../#planes"]').length
+        };
+      })()`);
+      blogPages.push({ width, path, ...page });
+    }
+  }
+  const blogFailed = blogPages.some((page) => page.encoding !== "UTF-8" || page.h1 !== 1
+    || !page.altText || !page.imagesLoaded || !page.iconsAvailable || page.iconCount !== 5
+    || !page.linksAvailable || !page.logo || !page.fits
+    || (page.path ? page.back !== "../" || page.planLinks !== 2
+      : page.cardCount !== 8 || !page.labels || !page.responsiveImages)
+    || (page.path === "google-workspace-para-docentes/" ? page.video !== true : page.video !== null));
 
   await client.send("Page.navigate", { url: `${baseUrl}/gracias/` });
   await delay(250);
@@ -328,20 +335,7 @@ try {
     || siteChecks.netlifyForm.honeypot !== "bot-field"
     || !["form-name", "bot-field", "nombre", "correo", "institucion", "mensaje"].every((name) => siteChecks.netlifyForm.namedFields.includes(name))
     || !siteChecks.netlifyForm.invalidWhenEmpty
-    || articles.heading !== "Artículos y recursos"
-    || articles.homeLink !== "../"
-    || articles.scrollWidth > articles.viewport
-    || articles.cardCount !== 8
-    || !articles.responsiveImages
-    || !articles.firstImageLoaded
-    || pillarArticle.h1Count !== 1
-    || pillarArticle.sectionCount < 9
-    || pillarArticle.internalArticleLinks < 7
-    || pillarArticle.planLinks !== 2
-    || !pillarArticle.imageLoaded
-    || pillarArticle.scrollWidth > pillarArticle.viewport
-    || !classroomVideo
-    || !Object.values(classroomVideo).every(Boolean)
+    || blogFailed
     || thanks.heading !== "Recibimos tu consulta"
     || thanks.robots !== "noindex, follow"
     || thanks.homeLink !== "../"
@@ -351,7 +345,7 @@ try {
     || client.errors.length
   ) exitCode = 1;
   if (failures.length) exitCode = 1;
-  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, articles, pillarArticle, classroomVideo, thanks, notFound, consoleErrors: client.errors }, null, 2));
+  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, blogPages, thanks, notFound, consoleErrors: client.errors }, null, 2));
   client.socket.close();
 } finally {
   chrome.kill();

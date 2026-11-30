@@ -29,7 +29,12 @@ const copy = (source, destination = source) => {
   "img/waled-logo-horizontal.svg", "img/waled-logo-vertical-color.png",
   "img/office365-que-es-para-que-sirve.png", "img/google-workspace-apps.png",
   "img/contenido-multimedia.jpg", "img/ia-aplicada.jpg",
-  "img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif"
+  "img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif",
+  // Preserve URLs previously published as covers and responsive thumbnails.
+  "img/google-workspace.webp", "img/google-workspace-card-480.webp", "img/google-workspace-card-960.webp",
+  "img/microsoft-office.webp", "img/microsoft-office-card-480.webp", "img/microsoft-office-card-960.webp",
+  "img/aula-virtual.webp", "img/aula-virtual-card-480.webp", "img/aula-virtual-card-960.webp",
+  "img/evaluacion-digital.webp", "img/evaluacion-digital-card-480.webp", "img/evaluacion-digital-card-960.webp"
 ].forEach((entry) => copy(entry));
 
 const cardImage = (article, width) => article.image.replace(/\.[^.]+$/, `-card-${width}.webp`);
@@ -83,9 +88,52 @@ if (siteUrl) {
   ].join("\n    "));
 }
 
-const icons = (prefix) => `<link rel="icon" href="${prefix}assets/icons/favicon.ico"><link rel="icon" type="image/svg+xml" href="${prefix}assets/icons/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/icons/apple-touch-icon.png">`;
-const header = (prefix, articlesPrefix = prefix, backLabel = "Volver al inicio") => `<a class="skip-link" href="#contenido">Saltar al contenido</a><header class="content-page__header"><a class="content-page__brand" href="${prefix}" aria-label="Waled Innovations, volver al inicio"><img src="${prefix}img/waled-logo-horizontal.svg" alt="" width="463" height="140"></a><a class="content-page__back" href="${articlesPrefix}">Todos los artículos</a></header>`;
-const footer = (prefix) => `<footer class="content-page__footer"><p>© 2026 Waled Innovations · <a href="${prefix}legal/">Información legal</a></p></footer>`;
+
+const blogBrand = "WALED Innovations";
+const blogLogo = "img/waled-logo-vertical-color.png";
+const blogTitle = `Artículos de tecnología educativa | ${blogBrand}`;
+
+const blogIcons = (prefix) => `
+  <link rel="icon" href="${prefix}assets/icons/blog-favicon.ico" sizes="16x16 32x32 48x48">
+  ${[16, 32, 48].map((size) => `<link rel="icon" type="image/png" sizes="${size}x${size}" href="${prefix}assets/icons/blog-favicon-${size}.png">`).join("\n  ")}
+  <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/icons/blog-apple-touch-icon.png">`;
+
+const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body }) => `<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <title>${escapeText(title)}</title>
+  <meta name="description" content="${escapeText(description)}">
+  <meta property="og:type" content="${type}">
+  <meta property="og:title" content="${escapeText(title)}">
+  <meta property="og:description" content="${escapeText(description)}">
+  <meta property="og:site_name" content="${blogBrand}">
+  <meta name="twitter:card" content="summary_large_image">
+  ${metadata}
+  ${blogIcons(prefix)}
+  <link rel="stylesheet" href="${prefix}css/site.css">
+</head>
+<body class="content-page blog-page ${bodyClass}">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="content-page__header blog-header">
+    <a class="content-page__brand" href="${prefix}" aria-label="${blogBrand}, inicio">
+      <img src="${prefix}${blogLogo}" alt="" width="1773" height="1800">
+    </a>
+    <nav aria-label="Navegación de la biblioteca">
+      <a class="content-page__back" href="${prefix}">Inicio</a>
+      ${type === "article" ? '<a class="content-page__back" href="../">Todos los artículos</a>' : ""}
+    </nav>
+  </header>
+  ${body}
+  <footer class="content-page__footer blog-footer">
+    <p>© ${publicationDate.slice(0, 4)} ${blogBrand}</p>
+    <a href="${prefix}legal/">Información legal</a>
+  </footer>
+</body>
+</html>`;
 
 const renderIndex = () => {
   const cards = articles.map((article, index) => `
@@ -94,50 +142,126 @@ const renderIndex = () => {
         <img src="../img/${cardImage(article, 480)}"
           srcset="../img/${cardImage(article, 480)} 480w, ../img/${cardImage(article, 960)} 960w"
           sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
-          alt="" width="480" height="270" decoding="async"${index === 0 ? "" : ' loading="lazy"'}>
+          alt="${escapeText(article.imageAlt)}" width="480" height="270" decoding="async"${index === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
       </div>
       <div class="article-card__body">
-        <p class="article-card__category">${escapeText(article.category)}</p>
         <h2>${escapeText(article.shortTitle)}</h2>
         <p class="article-card__description">${escapeText(article.description)}</p>
         <div class="article-card__footer">
-          <p class="article-card__meta">${escapeText(article.readingTime)}</p>
-          <a class="button button--small button--secondary article-card__link" href="${article.slug}/"
-            aria-label="Leer art?culo: ${escapeText(article.shortTitle)}">Leer art?culo</a>
+          <div class="article-card__details">
+            <p class="article-card__category">${escapeText(article.category)}</p>
+            <p class="article-card__meta">${escapeText(article.readingTime)}</p>
+          </div>
+          <a class="article-card__link" href="${article.slug}/"
+            aria-label="Leer artículo: ${escapeText(article.shortTitle)}">Leer artículo</a>
         </div>
       </div>
     </article>`).join("");
-  const url = siteUrl ? `${siteUrl}/articulos/` : "";
-  const image = siteUrl ? `${siteUrl}/img/ia-aplicada.webp` : "";
-  const absolute = siteUrl ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:image" content="${image}">` : "";
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="Guías prácticas sobre innovación, tecnología educativa y formación docente para colegios y maestros de Guatemala."><meta property="og:type" content="website"><meta property="og:title" content="Artículos de tecnología educativa | Waled Innovations"><meta property="og:description" content="Guías prácticas para aplicar tecnología con propósito en colegios y aulas de Guatemala."><meta property="og:site_name" content="Waled Innovations"><meta name="twitter:card" content="summary_large_image">${absolute}<title>Artículos de tecnología educativa | Waled Innovations</title>${icons("../")}<link rel="stylesheet" href="../css/site.css"></head><body class="content-page">${header("../")}<main class="content-page__main" id="contenido"><div class="content-page__hero"><p class="content-page__eyebrow">Conocimiento para el aula</p><h1>Artículos y recursos</h1><p class="content-page__lead">Guías prácticas para que directores, coordinadores y docentes conviertan herramientas digitales en mejores procesos de enseñanza, organización y evaluación.</p></div><div class="article-grid">${cards}</div></main>${footer("../")}</body></html>`;
+  const url = `${siteUrl}/articulos/`;
+  const image = `${siteUrl}/img/${articles[0].image}`;
+  const metadata = siteUrl ? `<link rel="canonical" href="${url}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:alt" content="${escapeText(articles[0].imageAlt)}">
+  <meta name="twitter:image" content="${image}">` : "";
+  const description = "Guías prácticas sobre tecnología educativa, formación docente e innovación para centros educativos de Guatemala.";
+  return blogPage({ prefix: "../", title: blogTitle, description, type: "website", metadata, bodyClass: "blog-index", body: `
+  <main class="content-page__main" id="contenido">
+    <header class="content-page__hero blog-intro">
+      <h1>Artículos y recursos</h1>
+      <p class="content-page__lead">${description}</p>
+    </header>
+    <div class="article-grid">${cards}</div>
+  </main>` });
 };
 
-const renderArticleVideo = ({ id, title, description }) => `
-  <figure class="article-video">
-    <figcaption>
-      <strong>${escapeText(title)}</strong>
-      <p>${escapeText(description)}</p>
-    </figcaption>
-    <div class="video-consent article-video__player" data-video-embed data-video-id="${escapeText(id)}"
-      data-video-title="${escapeText(title)}" data-video-label="Cargar video de YouTube"
-      data-video-note="video-note-${escapeText(id)}" hidden></div>
-    <a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}">Ver el video en YouTube</a>
-  </figure>`;
+const renderArticleVideo = ({ id, title, description }) => {
+  if (!/^[\w-]{11}$/.test(id)) throw new Error(`ID de YouTube inválido: ${id}`);
+  return `
+    <figure class="article-video">
+      <figcaption><strong>${escapeText(title)}</strong><p>${escapeText(description)}</p></figcaption>
+      <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${escapeText(title)}"
+        width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <a href="https://www.youtube.com/watch?v=${id}">Ver el video en YouTube</a>
+    </figure>`;
+};
 
-const renderArticle = (a) => {
-  const articleUrl = siteUrl ? `${siteUrl}/articulos/${a.slug}/` : "";
-  const imageUrl = siteUrl ? `${siteUrl}/img/${a.image}` : "";
-  const schema = siteUrl ? { "@context": "https://schema.org", "@graph": [
-    { "@type": "BlogPosting", "@id": `${articleUrl}#article`, headline: a.title, description: a.description, image: { "@type": "ImageObject", url: imageUrl, width: a.imageWidth, height: a.imageHeight }, datePublished: publicationDate, dateModified: publicationDate, inLanguage: "es-GT", author: { "@type": "Organization", name: "Waled Innovations", url: `${siteUrl}/` }, publisher: { "@type": "Organization", name: "Waled Innovations", url: `${siteUrl}/`, logo: { "@type": "ImageObject", url: `${siteUrl}/img/waled-logo-horizontal.svg` } }, mainEntityOfPage: articleUrl, keywords: a.keyword },
-    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/` }, { "@type": "ListItem", position: 2, name: "Artículos", item: `${siteUrl}/articulos/` }, { "@type": "ListItem", position: 3, name: a.shortTitle, item: articleUrl }] }
-  ]} : null;
-  const absolute = siteUrl ? `<link rel="canonical" href="${articleUrl}"><meta property="og:url" content="${articleUrl}"><meta property="og:image" content="${imageUrl}"><meta property="og:image:width" content="${a.imageWidth}"><meta property="og:image:height" content="${a.imageHeight}"><meta property="og:image:alt" content="${escapeText(a.imageAlt)}"><meta name="twitter:image" content="${imageUrl}"><script type="application/ld+json">${jsonLd(schema)}</script>` : "";
-  const intro = a.intro.map((p) => `<p>${p}</p>`).join("");
-  const allSections = [...a.sections, ...(a.extraSections || []), ...(a.closing ? [{ heading: a.closing.heading, paragraphs: a.closing.paragraphs }] : [])];
-  const sections = allSections.map((section) => `<section><h2>${escapeText(section.heading)}</h2>${section.paragraphs.map((p) => `<p>${p}</p>`).join("")}${section.video ? renderArticleVideo(section.video) : ""}</section>`).join("");
-  const sources = a.sources.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeText(name)}</a></li>`).join("");
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="${escapeText(a.description)}"><meta name="keywords" content="${escapeText(a.keyword)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeText(a.seoTitle)}"><meta property="og:description" content="${escapeText(a.description)}"><meta property="og:site_name" content="Waled Innovations"><meta property="article:published_time" content="${publicationDate}"><meta property="article:modified_time" content="${publicationDate}"><meta property="article:author" content="Waled Innovations"><meta name="twitter:card" content="summary_large_image">${absolute}<title>${escapeText(a.seoTitle)}</title>${icons("../../")}<link rel="stylesheet" href="../../css/site.css">${allSections.some((section) => section.video) ? '<script src="../../js/main.js" defer></script>' : ""}</head><body class="content-page article-page">${header("../../", "../", "Todos los art?culos")}<main id="contenido"><nav class="breadcrumbs" aria-label="Migas de pan"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Artículos</a></li><li aria-current="page">${escapeText(a.shortTitle)}</li></ol></nav><article class="article"><header class="article__header"><p class="content-page__eyebrow">${escapeText(a.category)}</p><h1>${escapeText(a.title)}</h1><p class="article__dek">${escapeText(a.description)}</p><div class="article__meta"><span>Por Waled Innovations</span><time datetime="${publicationDate}">29 de noviembre de 2026</time><span>${escapeText(a.readingTime)}</span></div></header><figure class="article__hero"><img src="../../img/${a.image}" alt="${escapeText(a.imageAlt)}" width="${a.imageWidth}" height="${a.imageHeight}" fetchpriority="high"><figcaption>Imagen ilustrativa sobre ${escapeText(a.shortTitle.toLowerCase())}.</figcaption></figure><div class="article__layout"><div class="article__body">${intro}${sections}<section class="article__sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes consultadas</h2><ul>${sources}</ul></section></div><aside class="article__aside"><div class="article-cta"><p class="article-cta__eyebrow">Siguiente paso</p><h2>Convierte herramientas en habilidades aplicables</h2><p>WALED ofrece opciones para equipos de colegios y para docentes que desean avanzar de forma individual.</p><a class="button" href="../../#planes">Ver planes institucionales</a><a class="button button--secondary" href="../../#planes">Ver planes individuales</a></div></aside></div></article></main>${footer("../../")}</body></html>`;
+const publicationLabel = new Intl.DateTimeFormat("es-GT", { dateStyle: "long", timeZone: "UTC" })
+  .format(new Date(publicationDate));
+
+const renderArticle = (article) => {
+  const { slug, title, seoTitle, description, shortTitle, category, readingTime, image, imageWidth, imageHeight, imageAlt } = article;
+  const articleUrl = `${siteUrl}/articulos/${slug}/`;
+  const imageUrl = `${siteUrl}/img/${image}`;
+  const organization = { "@type": "Organization", name: blogBrand, url: `${siteUrl}/` };
+  const schema = { "@context": "https://schema.org", "@graph": [
+    { "@type": "BlogPosting", "@id": `${articleUrl}#article`, headline: title, description,
+      image: { "@type": "ImageObject", url: imageUrl, width: imageWidth, height: imageHeight },
+      datePublished: publicationDate, dateModified: publicationDate, inLanguage: "es-GT", author: organization,
+      publisher: { ...organization, logo: { "@type": "ImageObject", url: `${siteUrl}/${blogLogo}` } },
+      mainEntityOfPage: articleUrl, keywords: article.keyword },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/` },
+      { "@type": "ListItem", position: 2, name: "Artículos", item: `${siteUrl}/articulos/` },
+      { "@type": "ListItem", position: 3, name: shortTitle, item: articleUrl }
+    ] }
+  ] };
+  const absolute = siteUrl ? `
+    <link rel="canonical" href="${articleUrl}">
+    <meta property="og:url" content="${articleUrl}">
+    <meta property="og:image" content="${imageUrl}">
+    <meta property="og:image:width" content="${imageWidth}">
+    <meta property="og:image:height" content="${imageHeight}">
+    <meta property="og:image:alt" content="${escapeText(imageAlt)}">
+    <meta name="twitter:image" content="${imageUrl}">
+    <script type="application/ld+json">${jsonLd(schema)}</script>` : "";
+  const metadata = `
+    <meta property="article:published_time" content="${publicationDate}">
+    <meta property="article:modified_time" content="${publicationDate}">
+    <meta property="article:author" content="${blogBrand}">
+    ${absolute}`;
+  const paragraphs = (items) => items.map((paragraph) => `<p>${paragraph}</p>`).join("\n");
+  const sections = [...article.sections, ...(article.extraSections || []), article.closing].filter(Boolean)
+    .map(({ heading, paragraphs: items, steps, video, highlight }) => `
+    <section${highlight ? ' class="article__highlight"' : ""}>
+      <h2>${escapeText(heading)}</h2>
+      ${steps ? `<ol>${steps.map((step) => `<li>${step}</li>`).join("")}</ol>` : ""}
+      ${paragraphs(items)}
+      ${video ? renderArticleVideo(video) : ""}
+    </section>`).join("");
+  const sources = article.sources.map(([name, url]) => `<li><a href="${escapeText(url)}">${escapeText(name)}</a></li>`).join("");
+  return blogPage({ prefix: "../../", title: seoTitle, description, type: "article", metadata, bodyClass: "article-page", body: `
+  <main id="contenido">
+    <nav class="breadcrumbs" aria-label="Ruta de navegación">
+      <ol><li><a href="../../">Inicio</a></li><li><a href="../">Artículos</a></li><li aria-current="page">${escapeText(shortTitle)}</li></ol>
+    </nav>
+    <article class="article">
+      <header class="article__header">
+        <p class="content-page__eyebrow">${escapeText(category)}</p>
+        <h1>${escapeText(title)}</h1>
+        <p class="article__dek">${escapeText(description)}</p>
+        <div class="article__meta"><span>Por ${blogBrand}</span><time datetime="${publicationDate}">${publicationLabel}</time><span>${escapeText(readingTime)}</span></div>
+      </header>
+      <figure class="article__hero">
+        <img src="../../img/${image}" alt="${escapeText(imageAlt)}" width="${imageWidth}" height="${imageHeight}" fetchpriority="high">
+      </figure>
+      <div class="article__body">
+        ${paragraphs(article.intro)}
+        ${sections}
+        <section class="article__sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes consultadas</h2><ul>${sources}</ul></section>
+        <section class="article-cta">
+          <h2>Capacitación digital para docentes</h2>
+          <p>Conozca las opciones de ${blogBrand} para equipos de colegios y docentes individuales.</p>
+          <div class="article-cta__actions">
+            <a class="button" href="../../#planes">Ver planes institucionales</a>
+            <a class="button button--secondary" href="../../#planes">Ver planes individuales</a>
+          </div>
+        </section>
+        <a class="article__back" href="../">Volver a todos los artículos</a>
+      </div>
+    </article>
+  </main>` });
 };
 
 mkdirSync(join(output, "articulos"), { recursive: true });

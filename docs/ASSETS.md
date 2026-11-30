@@ -2,6 +2,12 @@
 
 ## Portadas y miniaturas del blog
 
+- `img/blog-google-workspace.webp` deriva de una [fotografía de Julio Lopez](https://unsplash.com/photos/person-working-on-laptop-and-notebook-at-desk-1ZJRMbQrj64).
+- `img/blog-microsoft-office.webp` deriva de una [fotografía de Bluestonex](https://unsplash.com/photos/hands-typing-on-a-laptop-with-a-spreadsheet-on-screen-iDqNlr1Y1_w).
+- `img/blog-aula-virtual.webp` deriva de una [fotografía de Vitaly Gariev](https://unsplash.com/photos/diverse-group-of-students-collaborating-around-a-laptop--X4Qx4_4iMU).
+- `img/blog-evaluacion-digital.webp` deriva de una [fotografía de Cht Gsml](https://unsplash.com/photos/desk-with-calculator-charts-and-binders-FVwy7PBiSUo).
+- Estas portadas y sus miniaturas se usan bajo la [Unsplash License](https://unsplash.com/license).
+- Los iconos `assets/icons/blog-favicon-*`, `assets/icons/blog-favicon.ico` y `assets/icons/blog-apple-touch-icon.png` derivan del libro y los píxeles de `img/waled-logo-vertical-color.png`, recortados y centrados sobre fondo blanco sin cambiar sus proporciones.
 - `img/blog-innovacion-educativa.webp` deriva de una fotografía de [Poddar Group of Institutions](https://unsplash.com/photos/teacher-guiding-students-on-computer-in-classroom-ereEoYDIl20).
 - `img/blog-formacion-docente.webp` deriva de una fotografía de [Vitaly Gariev](https://unsplash.com/photos/teacher-working-on-laptop-in-front-of-chalkboard-fTYbq_2B97s).
 - Las dos fotografías son ilustrativas y se usan bajo la [Unsplash License](https://unsplash.com/license).
