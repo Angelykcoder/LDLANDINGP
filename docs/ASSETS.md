@@ -1,5 +1,12 @@
 # Fuentes de recursos visuales
 
+## Portadas y miniaturas del blog
+
+- `img/blog-innovacion-educativa.webp` deriva de una fotografía de [Poddar Group of Institutions](https://unsplash.com/photos/teacher-guiding-students-on-computer-in-classroom-ereEoYDIl20).
+- `img/blog-formacion-docente.webp` deriva de una fotografía de [Vitaly Gariev](https://unsplash.com/photos/teacher-working-on-laptop-in-front-of-chalkboard-fTYbq_2B97s).
+- Las dos fotografías son ilustrativas y se usan bajo la [Unsplash License](https://unsplash.com/license).
+- Las miniaturas `*-card-{480,960}.webp` son derivados de las portadas de los artículos. Conservan las condiciones de sus imágenes originales.
+
 ## Derivados optimizados para artículos
 
 - `img/ia-aplicada.webp` y `img/recursos-multimedia.webp`: versiones WebP optimizadas de las fotografías de Unsplash ya documentadas.

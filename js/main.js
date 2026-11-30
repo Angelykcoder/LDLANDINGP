@@ -87,13 +87,13 @@
 
     loadButton.className = "video-consent__load";
     loadButton.type = "button";
-    loadButton.setAttribute("aria-describedby", "video-privacy-note");
+    privacy.id = embed.getAttribute("data-video-note") || "video-privacy-note";
+    loadButton.setAttribute("aria-describedby", privacy.id);
     playIcon.className = "video-consent__play";
     playIcon.setAttribute("aria-hidden", "true");
     playIcon.textContent = "▶";
-    label.textContent = "Cargar presentación en video";
+    label.textContent = embed.getAttribute("data-video-label") || "Cargar presentación en video";
     privacy.className = "video-consent__privacy";
-    privacy.id = "video-privacy-note";
     privacy.textContent = "El contenido de YouTube solo se carga cuando eliges reproducirlo.";
 
     loadButton.appendChild(playIcon);
@@ -111,18 +111,18 @@
     var closeButton = document.createElement("button");
     var iframe = document.createElement("iframe");
     var status = document.createElement("span");
-    if (!videoId) return;
+    if (!/^[\w-]{11}$/.test(videoId || "")) return;
 
     closeButton.className = "video-consent__close";
     closeButton.type = "button";
     closeButton.textContent = "Cerrar video";
-    closeButton.setAttribute("aria-label", "Cerrar la presentación de YouTube");
+    closeButton.setAttribute("aria-label", embed.hasAttribute("data-video-title") ? "Cerrar el video de YouTube" : "Cerrar la presentación de YouTube");
     closeButton.addEventListener("click", function () {
       renderVideoPlaceholder(embed, true);
     });
 
     iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
-    iframe.title = "Presentación de Waled Innovations";
+    iframe.title = embed.getAttribute("data-video-title") || "Presentación de Waled Innovations";
     iframe.loading = "eager";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -143,6 +143,9 @@
         loadButton.addEventListener("click", function () {
           loadYouTubeVideo(embed);
         });
+      } else if (embed.hasAttribute("data-video-title")) {
+        renderVideoPlaceholder(embed, false);
+        embed.hidden = false;
       }
       embed.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && embed.hasAttribute("data-video-loaded")) {

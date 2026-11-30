@@ -10,10 +10,10 @@ export const articles = [
     keyword: "innovación tecnológica en la educación",
     category: "Estrategia educativa",
     readingTime: "10 min de lectura",
-    image: "joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif",
-    imageWidth: 740,
-    imageHeight: 493,
-    imageAlt: "Docente trabajando con una computadora portátil como apoyo para preparar sus clases",
+    image: "blog-innovacion-educativa.webp",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Docente guía a estudiantes frente a una computadora en un aula",
     intro: [
       "La innovación tecnológica en la educación no comienza cuando un colegio compra computadoras, instala pantallas o contrata una plataforma. Comienza cuando identifica un desafío de aprendizaje y prepara a sus docentes para resolverlo con las herramientas adecuadas. Una tecnología que nadie utiliza termina siendo un gasto; una herramienta integrada a una estrategia pedagógica puede facilitar la planificación, la comunicación, la evaluación y el acceso a recursos.",
       "En Guatemala conviven centros con condiciones, conectividad y experiencias digitales muy distintas. Por eso no existe una receta basada en acumular aplicaciones. La decisión útil parte del contexto: qué necesita aprender el estudiante, qué tarea ocupa demasiado tiempo al docente y qué apoyo puede sostener la institución."
@@ -74,10 +74,10 @@ export const articles = [
     keyword: "capacitación docente digital",
     category: "Desarrollo profesional",
     readingTime: "9 min de lectura",
-    image: "capacitacion-docente.webp",
-    imageWidth: 960,
-    imageHeight: 640,
-    imageAlt: "Docente utiliza una computadora durante una actividad de capacitación digital",
+    image: "blog-formacion-docente.webp",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Docente trabaja con una computadora portátil frente a una pizarra",
     intro: [
       "Un colegio puede tener licencias de software, conexión a internet y equipos disponibles, pero esos recursos no producen cambios automáticamente. Para que la inversión tecnológica llegue al aula, los docentes necesitan formación relacionada con sus tareas reales: preparar clases, organizar materiales, comunicarse, evaluar y dar seguimiento al aprendizaje.",
       "Una capacitación docente digital eficaz no busca que todo el personal domine todas las funciones. Busca que cada participante resuelva mejor una tarea, pueda explicar el proceso y produzca una evidencia útil para su trabajo."
@@ -147,7 +147,11 @@ export const articles = [
       "El mayor beneficio aparece cuando Classroom, Drive, Documentos y Formularios forman un flujo sencillo. Si cada aplicación se usa sin acuerdos, la tecnología puede multiplicar carpetas, notificaciones y dudas."
     ],
     sections: [
-      { heading: "Classroom como punto de entrada", paragraphs: [
+      { heading: "Classroom como punto de entrada", video: {
+        id: "iAxIAK0i0DI",
+        title: "Google Classroom como plataforma de gestión del aprendizaje",
+        description: "Google for Education muestra en español cómo Classroom ayuda a gestionar el aprendizaje. Algunas funciones del video requieren una edición de pago."
+      }, paragraphs: [
         "Organice el curso por unidades, semanas o temas y conserve el mismo criterio durante el período. Cada publicación debe incluir una instrucción breve, el recurso necesario, el producto esperado y la fecha. Evite títulos como “Tarea 1” cuando “Mapa conceptual: ecosistemas” permite encontrar el trabajo después.",
         "La <a href=\"https://support.google.com/edu/classroom/answer/6020279?hl=es\">ayuda oficial de Google Classroom</a> documenta la gestión de clases, tareas, materiales, calificaciones y comentarios. El colegio debe decidir qué funciones utilizar y comunicar un flujo común antes de ampliar."
       ]},

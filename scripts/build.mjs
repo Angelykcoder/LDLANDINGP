@@ -29,10 +29,14 @@ const copy = (source, destination = source) => {
   "img/waled-logo-horizontal.svg", "img/waled-logo-vertical-color.png",
   "img/office365-que-es-para-que-sirve.png", "img/google-workspace-apps.png",
   "img/contenido-multimedia.jpg", "img/ia-aplicada.jpg",
-  "img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif",
-  "img/capacitacion-docente.webp", "img/google-workspace.webp", "img/microsoft-office.webp",
-  "img/ia-aplicada.webp", "img/aula-virtual.webp", "img/recursos-multimedia.webp", "img/evaluacion-digital.webp"
+  "img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif"
 ].forEach((entry) => copy(entry));
+
+const cardImage = (article, width) => article.image.replace(/\.[^.]+$/, `-card-${width}.webp`);
+articles.forEach((article) => {
+  copy(`img/${article.image}`);
+  [480, 960].forEach((width) => copy(`img/${cardImage(article, width)}`));
+});
 
 const escapeText = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const jsonLd = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
@@ -80,16 +84,46 @@ if (siteUrl) {
 }
 
 const icons = (prefix) => `<link rel="icon" href="${prefix}assets/icons/favicon.ico"><link rel="icon" type="image/svg+xml" href="${prefix}assets/icons/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/icons/apple-touch-icon.png">`;
-const header = (prefix, articlesPrefix) => `<a class="skip-link" href="#contenido">Saltar al contenido</a><header class="content-page__header"><a class="content-page__brand" href="${prefix}" aria-label="Waled Innovations, volver al inicio"><img src="${prefix}img/waled-logo-horizontal.svg" alt="" width="463" height="140"></a><a class="content-page__back" href="${articlesPrefix}">Todos los artículos</a></header>`;
+const header = (prefix, articlesPrefix = prefix, backLabel = "Volver al inicio") => `<a class="skip-link" href="#contenido">Saltar al contenido</a><header class="content-page__header"><a class="content-page__brand" href="${prefix}" aria-label="Waled Innovations, volver al inicio"><img src="${prefix}img/waled-logo-horizontal.svg" alt="" width="463" height="140"></a><a class="content-page__back" href="${articlesPrefix}">Todos los artículos</a></header>`;
 const footer = (prefix) => `<footer class="content-page__footer"><p>© 2026 Waled Innovations · <a href="${prefix}legal/">Información legal</a></p></footer>`;
 
 const renderIndex = () => {
-  const cards = articles.map((a) => `<article class="article-card"><a class="article-card__image" href="${a.slug}/" tabindex="-1" aria-hidden="true"><img src="../img/${a.image}" alt="" width="${a.imageWidth}" height="${a.imageHeight}" loading="lazy"></a><div class="article-card__body"><p class="article-card__category">${escapeText(a.category)}</p><h2><a href="${a.slug}/">${escapeText(a.shortTitle)}</a></h2><p>${escapeText(a.description)}</p><p class="article-card__meta">${escapeText(a.readingTime)}</p></div></article>`).join("");
+  const cards = articles.map((article, index) => `
+    <article class="article-card">
+      <div class="article-card__image">
+        <img src="../img/${cardImage(article, 480)}"
+          srcset="../img/${cardImage(article, 480)} 480w, ../img/${cardImage(article, 960)} 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="" width="480" height="270" decoding="async"${index === 0 ? "" : ' loading="lazy"'}>
+      </div>
+      <div class="article-card__body">
+        <p class="article-card__category">${escapeText(article.category)}</p>
+        <h2>${escapeText(article.shortTitle)}</h2>
+        <p class="article-card__description">${escapeText(article.description)}</p>
+        <div class="article-card__footer">
+          <p class="article-card__meta">${escapeText(article.readingTime)}</p>
+          <a class="button button--small button--secondary article-card__link" href="${article.slug}/"
+            aria-label="Leer art?culo: ${escapeText(article.shortTitle)}">Leer art?culo</a>
+        </div>
+      </div>
+    </article>`).join("");
   const url = siteUrl ? `${siteUrl}/articulos/` : "";
   const image = siteUrl ? `${siteUrl}/img/ia-aplicada.webp` : "";
   const absolute = siteUrl ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${image}"><meta name="twitter:image" content="${image}">` : "";
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="Guías prácticas sobre innovación, tecnología educativa y formación docente para colegios y maestros de Guatemala."><meta property="og:type" content="website"><meta property="og:title" content="Artículos de tecnología educativa | Waled Innovations"><meta property="og:description" content="Guías prácticas para aplicar tecnología con propósito en colegios y aulas de Guatemala."><meta property="og:site_name" content="Waled Innovations"><meta name="twitter:card" content="summary_large_image">${absolute}<title>Artículos de tecnología educativa | Waled Innovations</title>${icons("../")}<link rel="stylesheet" href="../css/site.css"></head><body class="content-page">${header("../", "./")}<main class="content-page__main" id="contenido"><div class="content-page__hero"><p class="content-page__eyebrow">Conocimiento para el aula</p><h1>Artículos y recursos</h1><p class="content-page__lead">Guías prácticas para que directores, coordinadores y docentes conviertan herramientas digitales en mejores procesos de enseñanza, organización y evaluación.</p></div><div class="article-grid">${cards}</div></main>${footer("../")}</body></html>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="Guías prácticas sobre innovación, tecnología educativa y formación docente para colegios y maestros de Guatemala."><meta property="og:type" content="website"><meta property="og:title" content="Artículos de tecnología educativa | Waled Innovations"><meta property="og:description" content="Guías prácticas para aplicar tecnología con propósito en colegios y aulas de Guatemala."><meta property="og:site_name" content="Waled Innovations"><meta name="twitter:card" content="summary_large_image">${absolute}<title>Artículos de tecnología educativa | Waled Innovations</title>${icons("../")}<link rel="stylesheet" href="../css/site.css"></head><body class="content-page">${header("../")}<main class="content-page__main" id="contenido"><div class="content-page__hero"><p class="content-page__eyebrow">Conocimiento para el aula</p><h1>Artículos y recursos</h1><p class="content-page__lead">Guías prácticas para que directores, coordinadores y docentes conviertan herramientas digitales en mejores procesos de enseñanza, organización y evaluación.</p></div><div class="article-grid">${cards}</div></main>${footer("../")}</body></html>`;
 };
+
+const renderArticleVideo = ({ id, title, description }) => `
+  <figure class="article-video">
+    <figcaption>
+      <strong>${escapeText(title)}</strong>
+      <p>${escapeText(description)}</p>
+    </figcaption>
+    <div class="video-consent article-video__player" data-video-embed data-video-id="${escapeText(id)}"
+      data-video-title="${escapeText(title)}" data-video-label="Cargar video de YouTube"
+      data-video-note="video-note-${escapeText(id)}" hidden></div>
+    <a href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}">Ver el video en YouTube</a>
+  </figure>`;
 
 const renderArticle = (a) => {
   const articleUrl = siteUrl ? `${siteUrl}/articulos/${a.slug}/` : "";
@@ -101,9 +135,9 @@ const renderArticle = (a) => {
   const absolute = siteUrl ? `<link rel="canonical" href="${articleUrl}"><meta property="og:url" content="${articleUrl}"><meta property="og:image" content="${imageUrl}"><meta property="og:image:width" content="${a.imageWidth}"><meta property="og:image:height" content="${a.imageHeight}"><meta property="og:image:alt" content="${escapeText(a.imageAlt)}"><meta name="twitter:image" content="${imageUrl}"><script type="application/ld+json">${jsonLd(schema)}</script>` : "";
   const intro = a.intro.map((p) => `<p>${p}</p>`).join("");
   const allSections = [...a.sections, ...(a.extraSections || []), ...(a.closing ? [{ heading: a.closing.heading, paragraphs: a.closing.paragraphs }] : [])];
-  const sections = allSections.map((section) => `<section><h2>${escapeText(section.heading)}</h2>${section.paragraphs.map((p) => `<p>${p}</p>`).join("")}</section>`).join("");
+  const sections = allSections.map((section) => `<section><h2>${escapeText(section.heading)}</h2>${section.paragraphs.map((p) => `<p>${p}</p>`).join("")}${section.video ? renderArticleVideo(section.video) : ""}</section>`).join("");
   const sources = a.sources.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${escapeText(name)}</a></li>`).join("");
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="${escapeText(a.description)}"><meta name="keywords" content="${escapeText(a.keyword)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeText(a.seoTitle)}"><meta property="og:description" content="${escapeText(a.description)}"><meta property="og:site_name" content="Waled Innovations"><meta property="article:published_time" content="${publicationDate}"><meta property="article:modified_time" content="${publicationDate}"><meta property="article:author" content="Waled Innovations"><meta name="twitter:card" content="summary_large_image">${absolute}<title>${escapeText(a.seoTitle)}</title>${icons("../../")}<link rel="stylesheet" href="../../css/site.css"></head><body class="content-page article-page">${header("../../", "../")}<main id="contenido"><nav class="breadcrumbs" aria-label="Migas de pan"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Artículos</a></li><li aria-current="page">${escapeText(a.shortTitle)}</li></ol></nav><article class="article"><header class="article__header"><p class="content-page__eyebrow">${escapeText(a.category)}</p><h1>${escapeText(a.title)}</h1><p class="article__dek">${escapeText(a.description)}</p><div class="article__meta"><span>Por Waled Innovations</span><time datetime="${publicationDate}">29 de noviembre de 2026</time><span>${escapeText(a.readingTime)}</span></div></header><figure class="article__hero"><img src="../../img/${a.image}" alt="${escapeText(a.imageAlt)}" width="${a.imageWidth}" height="${a.imageHeight}" fetchpriority="high"><figcaption>Imagen ilustrativa sobre ${escapeText(a.shortTitle.toLowerCase())}.</figcaption></figure><div class="article__layout"><div class="article__body">${intro}${sections}<section class="article__sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes consultadas</h2><ul>${sources}</ul></section></div><aside class="article__aside"><div class="article-cta"><p class="article-cta__eyebrow">Siguiente paso</p><h2>Convierte herramientas en habilidades aplicables</h2><p>WALED ofrece opciones para equipos de colegios y para docentes que desean avanzar de forma individual.</p><a class="button" href="../../#planes">Ver planes institucionales</a><a class="button button--secondary" href="../../#planes">Ver planes individuales</a></div></aside></div></article></main>${footer("../../")}</body></html>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f7fa"><meta name="robots" content="index, follow, max-image-preview:large"><meta name="description" content="${escapeText(a.description)}"><meta name="keywords" content="${escapeText(a.keyword)}"><meta property="og:type" content="article"><meta property="og:title" content="${escapeText(a.seoTitle)}"><meta property="og:description" content="${escapeText(a.description)}"><meta property="og:site_name" content="Waled Innovations"><meta property="article:published_time" content="${publicationDate}"><meta property="article:modified_time" content="${publicationDate}"><meta property="article:author" content="Waled Innovations"><meta name="twitter:card" content="summary_large_image">${absolute}<title>${escapeText(a.seoTitle)}</title>${icons("../../")}<link rel="stylesheet" href="../../css/site.css">${allSections.some((section) => section.video) ? '<script src="../../js/main.js" defer></script>' : ""}</head><body class="content-page article-page">${header("../../", "../", "Todos los art?culos")}<main id="contenido"><nav class="breadcrumbs" aria-label="Migas de pan"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Artículos</a></li><li aria-current="page">${escapeText(a.shortTitle)}</li></ol></nav><article class="article"><header class="article__header"><p class="content-page__eyebrow">${escapeText(a.category)}</p><h1>${escapeText(a.title)}</h1><p class="article__dek">${escapeText(a.description)}</p><div class="article__meta"><span>Por Waled Innovations</span><time datetime="${publicationDate}">29 de noviembre de 2026</time><span>${escapeText(a.readingTime)}</span></div></header><figure class="article__hero"><img src="../../img/${a.image}" alt="${escapeText(a.imageAlt)}" width="${a.imageWidth}" height="${a.imageHeight}" fetchpriority="high"><figcaption>Imagen ilustrativa sobre ${escapeText(a.shortTitle.toLowerCase())}.</figcaption></figure><div class="article__layout"><div class="article__body">${intro}${sections}<section class="article__sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes consultadas</h2><ul>${sources}</ul></section></div><aside class="article__aside"><div class="article-cta"><p class="article-cta__eyebrow">Siguiente paso</p><h2>Convierte herramientas en habilidades aplicables</h2><p>WALED ofrece opciones para equipos de colegios y para docentes que desean avanzar de forma individual.</p><a class="button" href="../../#planes">Ver planes institucionales</a><a class="button button--secondary" href="../../#planes">Ver planes individuales</a></div></aside></div></article></main>${footer("../../")}</body></html>`;
 };
 
 mkdirSync(join(output, "articulos"), { recursive: true });

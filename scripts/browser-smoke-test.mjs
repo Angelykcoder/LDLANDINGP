@@ -244,6 +244,8 @@ try {
     heading: document.querySelector("h1")?.textContent.trim(),
     status: document.querySelector(".content-page__status")?.textContent.trim(),
     cardCount: document.querySelectorAll(".article-card").length,
+    responsiveImages: [...document.querySelectorAll(".article-card img")].every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
+    firstImageLoaded: document.querySelector(".article-card img")?.naturalWidth > 0,
     homeLink: document.querySelector('.content-page__back')?.getAttribute("href"),
     scrollWidth: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth
@@ -260,6 +262,23 @@ try {
     scrollWidth: document.documentElement.scrollWidth,
     viewport: document.documentElement.clientWidth
   })`);
+
+  await client.send("Page.navigate", { url: `${baseUrl}/articulos/google-workspace-para-docentes/` });
+  await delay(250);
+  const classroomVideo = await evaluate(client, `(() => {
+    const player = document.querySelector(".article-video__player");
+    if (!player) return null;
+    const before = !player.hidden && !player.querySelector("iframe")
+      && !performance.getEntriesByType("resource").some(({ name }) => new URL(name).origin !== location.origin);
+    player.querySelector(".video-consent__load")?.click();
+    const iframe = player.querySelector("iframe");
+    const loaded = iframe?.src.startsWith("https://www.youtube-nocookie.com/embed/iAxIAK0i0DI")
+      && iframe.title.includes("Google Classroom");
+    player.querySelector(".video-consent__close")?.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    const restored = !player.querySelector("iframe")
+      && document.activeElement === player.querySelector(".video-consent__load");
+    return { before, loaded, restored, fits: document.documentElement.scrollWidth === document.documentElement.clientWidth };
+  })()`);
 
   await client.send("Page.navigate", { url: `${baseUrl}/gracias/` });
   await delay(250);
@@ -313,12 +332,16 @@ try {
     || articles.homeLink !== "../"
     || articles.scrollWidth > articles.viewport
     || articles.cardCount !== 8
+    || !articles.responsiveImages
+    || !articles.firstImageLoaded
     || pillarArticle.h1Count !== 1
     || pillarArticle.sectionCount < 9
     || pillarArticle.internalArticleLinks < 7
     || pillarArticle.planLinks !== 2
     || !pillarArticle.imageLoaded
     || pillarArticle.scrollWidth > pillarArticle.viewport
+    || !classroomVideo
+    || !Object.values(classroomVideo).every(Boolean)
     || thanks.heading !== "Recibimos tu consulta"
     || thanks.robots !== "noindex, follow"
     || thanks.homeLink !== "../"
@@ -328,7 +351,7 @@ try {
     || client.errors.length
   ) exitCode = 1;
   if (failures.length) exitCode = 1;
-  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, articles, pillarArticle, thanks, notFound, consoleErrors: client.errors }, null, 2));
+  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, articles, pillarArticle, classroomVideo, thanks, notFound, consoleErrors: client.errors }, null, 2));
   client.socket.close();
 } finally {
   chrome.kill();
