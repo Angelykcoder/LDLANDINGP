@@ -132,12 +132,15 @@ const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body 
     <p>© ${publicationDate.slice(0, 4)} ${blogBrand}</p>
     <a href="${prefix}legal/">Información legal</a>
   </footer>
+  <script src="${prefix}js/main.js" defer></script>
 </body>
 </html>`;
 
 const renderIndex = () => {
   const cards = articles.map((article, index) => `
     <article class="article-card">
+      <a class="article-card__link" href="${article.slug}/"
+        aria-label="Leer artículo: ${escapeText(article.shortTitle)}">
       <div class="article-card__image">
         <img src="../img/${cardImage(article, 480)}"
           srcset="../img/${cardImage(article, 480)} 480w, ../img/${cardImage(article, 960)} 960w"
@@ -152,10 +155,10 @@ const renderIndex = () => {
             <p class="article-card__category">${escapeText(article.category)}</p>
             <p class="article-card__meta">${escapeText(article.readingTime)}</p>
           </div>
-          <a class="article-card__link" href="${article.slug}/"
-            aria-label="Leer artículo: ${escapeText(article.shortTitle)}">Leer artículo</a>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
         </div>
       </div>
+      </a>
     </article>`).join("");
   const url = `${siteUrl}/articulos/`;
   const image = `${siteUrl}/img/${articles[0].image}`;
@@ -180,9 +183,11 @@ const renderArticleVideo = ({ id, title, description }) => {
   return `
     <figure class="article-video">
       <figcaption><strong>${escapeText(title)}</strong><p>${escapeText(description)}</p></figcaption>
-      <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${escapeText(title)}"
-        width="560" height="315" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-        allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="video-consent" data-video-embed data-video-id="${id}" data-video-title="${escapeText(title)}">
+        <button class="video-consent__load" type="button" aria-label="Reproducir video: ${escapeText(title)}">
+          <span class="video-consent__play" aria-hidden="true">▶</span>
+        </button>
+      </div>
       <a href="https://www.youtube.com/watch?v=${id}">Ver el video en YouTube</a>
     </figure>`;
 };

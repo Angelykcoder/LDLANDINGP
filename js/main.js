@@ -82,26 +82,19 @@
   function renderVideoPlaceholder(embed, restoreFocus) {
     var loadButton = document.createElement("button");
     var playIcon = document.createElement("span");
-    var label = document.createElement("span");
-    var privacy = document.createElement("p");
 
     loadButton.className = "video-consent__load";
     loadButton.type = "button";
-    loadButton.setAttribute("aria-describedby", "video-privacy-note");
+    loadButton.setAttribute("aria-label", "Reproducir video: " + (embed.getAttribute("data-video-title") || "YouTube"));
     playIcon.className = "video-consent__play";
     playIcon.setAttribute("aria-hidden", "true");
     playIcon.textContent = "▶";
-    label.textContent = "Cargar presentación en video";
-    privacy.className = "video-consent__privacy";
-    privacy.id = "video-privacy-note";
-    privacy.textContent = "El contenido de YouTube solo se carga cuando eliges reproducirlo.";
 
     loadButton.appendChild(playIcon);
-    loadButton.appendChild(label);
     loadButton.addEventListener("click", function () {
       loadYouTubeVideo(embed);
     });
-    embed.replaceChildren(loadButton, privacy);
+    embed.replaceChildren(loadButton);
     embed.removeAttribute("data-video-loaded");
     if (restoreFocus) loadButton.focus();
   }
@@ -122,7 +115,7 @@
     });
 
     iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
-    iframe.title = "Presentación de Waled Innovations";
+    iframe.title = embed.getAttribute("data-video-title") || "Video de YouTube";
     iframe.loading = "eager";
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -150,6 +143,12 @@
           renderVideoPlaceholder(embed, true);
         }
       });
+    });
+    document.querySelectorAll("[data-video-consent]").forEach(function (embed) {
+      var iframe = embed.querySelector("iframe");
+      var videoId = embed.getAttribute("data-video-id");
+      if (!iframe || !/^[\w-]{11}$/.test(videoId || "")) return;
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId);
     });
   }
 

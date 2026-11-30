@@ -45,7 +45,7 @@ try {
   assert(articlesHtml.includes('property="og:url" content="https://example.com/articulos/"'), "La página de artículos genera og:url absoluto.");
   assert(sitemap.includes("<loc>https://example.com/articulos/</loc>"), "El sitemap contiene la página de artículos.");
   assert(articles.length === 8, "El manifiesto editorial contiene ocho artículos.");
-  assert(articlesHtml.includes('<meta charset="utf-8">') && (articlesHtml.match(/>Leer artículo<\/a>/g) || []).length === articles.length && !hasDamagedText(articlesHtml), "El índice conserva sus ocho enlaces acentuados en UTF-8.");
+  assert(articlesHtml.includes('<meta charset="utf-8">') && (articlesHtml.match(/aria-label="Leer artículo:/g) || []).length === articles.length && (articlesHtml.match(/Leer artículo<\/span>/g) || []).length === articles.length && !hasDamagedText(articlesHtml), "El índice conserva sus ocho enlaces acentuados en UTF-8.");
   assert(articlesHtml.includes("img/waled-logo-vertical-color.png"), "El índice usa el logo original de WALED Innovations.");
   for (const [filename, size] of [[ "blog-favicon-16.png", 16 ], [ "blog-favicon-32.png", 32 ], [ "blog-favicon-48.png", 48 ], [ "blog-apple-touch-icon.png", 180 ]]) {
     const image = readFileSync(join(root, "dist", "assets", "icons", filename));

@@ -1,5 +1,5 @@
 import { articles as blogArticles } from "../content/articles.mjs";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
@@ -190,13 +190,25 @@ try {
     sessionStorageItems: sessionStorage.length,
     cookies: document.cookie
   })`);
+  await client.send("Page.navigate", { url: `${baseUrl}/articulos/google-workspace-para-docentes/` });
+  await delay(400);
   const videoConsent = await evaluate(client, `(() => {
-    document.querySelector(".video-consent__load").click();
-    const frame = document.querySelector("iframe");
-    const privacyEnhanced = frame?.src.startsWith("https://www.youtube-nocookie.com/embed/") || false;
-    document.querySelector(".video-consent__close").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    return { privacyEnhanced, removedWithEscape: !document.querySelector("iframe") };
+    const embed = document.querySelector("[data-video-embed]");
+    const button = embed?.querySelector(".video-consent__load");
+    const consentRequired = Boolean(embed && !embed.querySelector("iframe"));
+    const oldConsentText = document.body.innerText.includes("Cargar presentación en video")
+      || document.body.innerText.includes("El contenido de YouTube solo se carga cuando eliges reproducirlo.");
+    button?.click();
+    const frame = embed?.querySelector("iframe");
+    return {
+      privacyEnhanced: frame?.src.startsWith("https://www.youtube-nocookie.com/embed/") || false,
+      title: frame?.title,
+      consentRequired,
+      oldConsentText
+    };
   })()`);
+  await client.send("Page.navigate", { url: `${baseUrl}/` });
+  await delay(400);
   const siteChecks = await evaluate(client, `(async () => {
     const faviconLinks = [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')];
     const faviconResponses = await Promise.all(faviconLinks.map(async (link) => ({
@@ -240,7 +252,26 @@ try {
 
 
   const blogPages = [];
-  for (const width of [320, 1440]) {
+  mkdirSync(new URL("../evidence/", import.meta.url), { recursive: true });
+  for (const [width, height, name] of [[1440, 900, "blog-desktop.png"], [390, 844, "blog-mobile.png"]]) {
+    await client.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 768 });
+    await client.send("Page.navigate", { url: `${baseUrl}/articulos/` });
+    await delay(300);
+    await evaluate(client, `(async () => {
+      const images = [...document.images];
+      for (const image of images) image.loading = "eager";
+      await Promise.all(images.map((image) => image.decode()));
+      await document.fonts.ready;
+    })()`);
+    const screenshot = await client.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
+    writeFileSync(new URL(`../evidence/${name}`, import.meta.url), Buffer.from(screenshot.data, "base64"));
+  }
+  await client.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await client.send("Page.navigate", { url: `${baseUrl}/articulos/google-workspace-para-docentes/` });
+  await delay(350);
+  await evaluate(client, `(async () => { for (const image of document.images) image.loading = "eager"; await Promise.all([...document.images].map((image) => image.decode())); })()`);
+  const articleScreenshot = await client.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
+  writeFileSync(new URL("../evidence/article-video.png", import.meta.url), Buffer.from(articleScreenshot.data, "base64"));  for (const width of [320, 1440]) {
     await client.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     for (const path of ["", ...blogArticles.map(({ slug }) => `${slug}/`)]) {
       await client.send("Page.navigate", { url: `${baseUrl}/articulos/${path}` });
@@ -264,7 +295,9 @@ try {
           encoding: document.characterSet,
           h1: document.querySelectorAll("h1").length,
           cardCount: cardLinks.length,
-          labels: cardLinks.every((link) => link.textContent.trim() === "Leer artículo"),
+          labels: cardLinks.every((link) => link.getAttribute("aria-label")?.startsWith("Leer")),
+          columns: document.querySelector(".article-grid") ? getComputedStyle(document.querySelector(".article-grid")).gridTemplateColumns.split(" ").length : 0,
+          cardDestinations: cardLinks.map((link) => new URL(link.href).pathname),
           responsiveImages: [...document.querySelectorAll(".article-card img")].every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
           altText: images.filter((image) => image.closest("main")).every((image) => image.alt.trim()),
           imagesLoaded, iconsAvailable, iconCount: icons.length, linksAvailable,
@@ -284,8 +317,8 @@ try {
     || !page.altText || !page.imagesLoaded || !page.iconsAvailable || page.iconCount !== 5
     || !page.linksAvailable || !page.logo || !page.fits
     || (page.path ? page.back !== "../" || page.planLinks !== 2
-      : page.cardCount !== 8 || !page.labels || !page.responsiveImages)
-    || (page.path === "google-workspace-para-docentes/" ? page.video !== true : page.video !== null));
+      : page.cardCount !== 8 || !page.labels || !page.responsiveImages || page.columns !== (page.width < 768 ? 1 : 2) || page.cardDestinations.some((path, index) => !path.endsWith(`/${blogArticles[index].slug}/`)))
+    || page.video !== null);
 
   await client.send("Page.navigate", { url: `${baseUrl}/gracias/` });
   await delay(250);
@@ -315,7 +348,9 @@ try {
     || privacyBeforeConsent.sessionStorageItems
     || privacyBeforeConsent.cookies
     || !videoConsent.privacyEnhanced
-    || !videoConsent.removedWithEscape
+    || !videoConsent.consentRequired
+    || !videoConsent.title.includes("Google Classroom")
+    || videoConsent.oldConsentText
     || siteChecks.faviconResponses.length !== 6
     || siteChecks.faviconResponses.some((response) => response.status !== 200)
     || !siteChecks.planSwitcher.individualSelected
