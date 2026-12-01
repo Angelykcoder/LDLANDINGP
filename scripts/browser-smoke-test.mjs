@@ -164,6 +164,8 @@ try {
   const sizes = [[375, 900], [390, 844], [768, 1024], [1024, 900], [1366, 900], [1440, 900], [1920, 1080]];
   const results = [];
   for (const [width, height] of sizes) results.push(await inspectViewport(client, width, height));
+  const zoomResults = [];
+  for (const width of [1800, 1600, 1440, 1309, 1152, 960, 720]) zoomResults.push(await inspectViewport(client, width, 900));
 
   await client.send("Emulation.setDeviceMetricsOverride", {
     width: 390,
@@ -227,9 +229,24 @@ try {
       prices: [...individualPanel.querySelectorAll(".plan-card__price")].map((element) => element.textContent.trim())
     };
     const localFragmentLinks = [...document.querySelectorAll('a[href^="#"]')];
+    const digitalSection = document.querySelector("#soluciones-digitales");
+    const digitalCards = digitalSection ? [...digitalSection.querySelectorAll(".digital-product-card")] : [];
+    const digitalLinks = digitalCards.map((card) => card.querySelector("[data-whatsapp-message]"));
     return {
       faviconResponses,
       planSwitcher,
+      digitalProducts: {
+        cardCount: digitalCards.length,
+        afterPlans: Boolean(document.querySelector("#planes")?.compareDocumentPosition(digitalSection) & Node.DOCUMENT_POSITION_FOLLOWING),
+        beforeFaq: Boolean(digitalSection?.compareDocumentPosition(document.querySelector("#preguntas")) & Node.DOCUMENT_POSITION_FOLLOWING),
+        labels: digitalLinks.map((link) => link?.textContent.trim()),
+        messageKeys: digitalLinks.map((link) => link?.getAttribute("data-whatsapp-message")),
+        messagesAvailable: digitalLinks.every((link) => link && Boolean(window.LD.config.whatsappMessages[link.getAttribute("data-whatsapp-message")])),
+        noPricesOrFeatures: digitalCards.every((card) => !card.querySelector(".plan-card__price, .plan-card__features") && !/Q\s?\d|\$\s?\d|usuarios|almacenamiento|módulos/i.test(card.textContent)),
+        whatsappFallback: digitalLinks.every((link) => link?.href === window.LD.config.whatsappWebUrl && link.target === "_blank"),
+        revealAnimations: digitalCards.every((card) => getComputedStyle(card).animationName.includes("digital-product-enter") || matchMedia("(prefers-reduced-motion: reduce)").matches),
+        commercialNumberConfigured: Boolean(window.LD.config.whatsappNumber)
+      },
       faqCorrected: document.body.textContent.includes("Un certificado privado de capacitación emitido por WALED INNOVATION S.A. al cumplir los requisitos de aprobación."),
       whatsappLinksValid: [...document.querySelectorAll("[data-whatsapp]")].every((link) => link.href.startsWith("https://web.whatsapp.com/") && link.target === "_blank"),
       socialLinks: [...document.querySelectorAll(".contact__channels a")].slice(1).map((link) => link.href),
@@ -237,6 +254,12 @@ try {
       descriptionMentionsGuatemala: document.querySelector('meta[name="description"]')?.content.includes("Guatemala") || false,
       netlifyForm: (() => {
         const form = document.querySelector('form[name="consulta-contacto"]');
+        const phone = form?.elements.namedItem("telefono");
+        if (phone) phone.value = "+502 5555-5555";
+        const phoneIncluded = form ? new FormData(form).get("telefono") === "+502 5555-5555" : false;
+        const phoneValid = phone ? phone.checkValidity() : false;
+        if (phone) phone.value = "teléfono inválido";
+        const phoneRejectsInvalid = phone ? !phone.checkValidity() : false;
         return {
           present: Boolean(form),
           method: form?.method,
@@ -244,7 +267,10 @@ try {
           netlify: form?.getAttribute("data-netlify"),
           honeypot: form?.getAttribute("netlify-honeypot"),
           namedFields: form ? [...form.elements].map((field) => field.name).filter(Boolean) : [],
-          invalidWhenEmpty: form ? !form.checkValidity() : false
+          invalidWhenEmpty: form ? !form.checkValidity() : false,
+          phoneIncluded,
+          phoneValid,
+          phoneRejectsInvalid
         };
       })()
     };
@@ -338,6 +364,7 @@ try {
   })`);
 
   const failures = results.filter((result) => result.scrollWidth > result.viewport || result.offenders.length || (result.menu && (!result.menu.opened || !result.menu.closed || !result.menu.firstLinkFocused || !result.menu.articlesLinkPresent || result.menu.openLabel !== "Cerrar")));
+  const zoomFailed = zoomResults.some((result) => result.scrollWidth > result.viewport || result.offenders.length > 0);
   if (
     legal.documentCount !== 6
     || !legal.internalNotesHidden
@@ -351,13 +378,22 @@ try {
     || !videoConsent.consentRequired
     || !videoConsent.title.includes("Google Classroom")
     || videoConsent.oldConsentText
-    || siteChecks.faviconResponses.length !== 6
+    || siteChecks.faviconResponses.length !== 5
     || siteChecks.faviconResponses.some((response) => response.status !== 200)
     || !siteChecks.planSwitcher.individualSelected
     || !siteChecks.planSwitcher.individualVisible
     || !siteChecks.planSwitcher.institutionalHidden
     || siteChecks.planSwitcher.individualCards !== 3
     || siteChecks.planSwitcher.prices.join(",") !== "Q175,Q275,Q375"
+    || siteChecks.digitalProducts.cardCount !== 2
+    || !siteChecks.digitalProducts.afterPlans
+    || !siteChecks.digitalProducts.beforeFaq
+    || siteChecks.digitalProducts.labels.join(",") !== "Solicitar cotización,Solicitar información"
+    || siteChecks.digitalProducts.messageKeys.join(",") !== "schoolWebsite,moodlePlatform"
+    || !siteChecks.digitalProducts.messagesAvailable
+    || !siteChecks.digitalProducts.noPricesOrFeatures
+    || !siteChecks.digitalProducts.whatsappFallback
+    || !siteChecks.digitalProducts.revealAnimations
     || !siteChecks.faqCorrected
     || !siteChecks.whatsappLinksValid
     || siteChecks.socialLinks.length !== 3
@@ -368,19 +404,23 @@ try {
     || siteChecks.netlifyForm.action !== "/gracias/"
     || siteChecks.netlifyForm.netlify !== "true"
     || siteChecks.netlifyForm.honeypot !== "bot-field"
-    || !["form-name", "bot-field", "nombre", "correo", "institucion", "mensaje"].every((name) => siteChecks.netlifyForm.namedFields.includes(name))
+    || !["form-name", "bot-field", "nombre", "correo", "telefono", "institucion", "mensaje"].every((name) => siteChecks.netlifyForm.namedFields.includes(name))
     || !siteChecks.netlifyForm.invalidWhenEmpty
+    || !siteChecks.netlifyForm.phoneIncluded
+    || !siteChecks.netlifyForm.phoneValid
+    || !siteChecks.netlifyForm.phoneRejectsInvalid
     || blogFailed
+    || zoomFailed
     || thanks.heading !== "Recibimos tu consulta"
     || thanks.robots !== "noindex, follow"
     || thanks.homeLink !== "../"
     || notFound.heading !== "Página no encontrada"
     || notFound.homeLink !== "/"
-    || notFound.faviconCount !== 6
+    || notFound.faviconCount !== 5
     || client.errors.length
   ) exitCode = 1;
   if (failures.length) exitCode = 1;
-  console.log(JSON.stringify({ results, legal, privacyBeforeConsent, videoConsent, siteChecks, blogPages, thanks, notFound, consoleErrors: client.errors }, null, 2));
+  console.log(JSON.stringify({ results, zoomResults: zoomResults.map(({ width, scrollWidth, viewport, offenders }) => ({ width, scrollWidth, viewport, offenders })), legal, privacyBeforeConsent, videoConsent, siteChecks, blogPages, thanks, notFound, consoleErrors: client.errors }, null, 2));
   client.socket.close();
 } finally {
   chrome.kill();

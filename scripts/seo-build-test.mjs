@@ -39,7 +39,9 @@ try {
   assert(html.includes('property="og:url" content="https://example.com/"'), "El build genera og:url absoluto.");
   assert(html.includes('property="og:image" content="https://example.com/img/'), "El build configura imagen Open Graph.");
   assert(html.includes('name="twitter:image" content="https://example.com/img/'), "El build configura imagen de Twitter.");
-  assert(html.includes('type="application/ld+json"') && html.includes('"@type":"Service"'), "El build inserta Schema.org JSON-LD.");
+  assert(html.includes('type="application/ld+json"') && html.includes('"@type":"Service"')
+    && html.includes('"name":"Páginas web a la medida"')
+    && html.includes('"name":"Plataformas virtuales de aprendizaje"'), "El build registra los servicios educativos en Schema.org.");
   assert(sitemap.includes("<loc>https://example.com/</loc>"), "El sitemap contiene la URL canónica.");
   assert(articlesHtml.includes('<link rel="canonical" href="https://example.com/articulos/">'), "La página de artículos genera canonical absoluto.");
   assert(articlesHtml.includes('property="og:url" content="https://example.com/articulos/"'), "La página de artículos genera og:url absoluto.");
@@ -52,7 +54,7 @@ try {
     assert(articlesHtml.includes(filename) && image.readUInt32BE(16) === size && image.readUInt32BE(20) === size, `${filename} se publica y tiene las dimensiones declaradas.`);
   }
   const ico = readFileSync(join(root, "dist", "assets", "icons", "blog-favicon.ico"));
-  assert(articlesHtml.includes("blog-favicon.ico") && ico.readUInt16LE(4) === 3, "El ICO del blog contiene las tres resoluciones.");
+  assert(articlesHtml.includes("blog-favicon.ico") && ico.readUInt16LE(4) === 3, "El blog usa el favicon de marca en formato ICO.");
   articles.forEach((article) => {
     const sections = [...article.sections, ...(article.extraSections || []), article.closing].filter(Boolean);
     const articleWords = [...article.intro, ...sections.flatMap((section) => [...(section.steps || []), ...section.paragraphs])]
@@ -65,6 +67,8 @@ try {
     assert((articleHtml.match(/<h1\b/g) || []).length === 1, `${article.slug} conserva un H1 único.`);
     assert(articleHtml.includes('<meta charset="utf-8">') && articleHtml.includes(">Todos los artículos</a>") && !hasDamagedText(articleHtml), `${article.slug} conserva sus textos en UTF-8.`);
     assert(articleHtml.includes('href="../../#planes"'), `${article.slug} enlaza a los planes reales.`);
+    assert(articleHtml.includes('<a class="content-page__brand" href="../../"') && articleHtml.includes('src="../../img/waled-logo-vertical-color.png"'), `${article.slug} enlaza el logo existente con la página principal.`);
+    assert(articleHtml.includes('href="../../assets/icons/blog-favicon.ico"') && articleHtml.includes('href="../../assets/icons/blog-apple-touch-icon.png"'), `${article.slug} resuelve los favicons de marca desde su ruta anidada.`);
     assert(sitemap.includes(`<loc>${articleUrl}</loc>`), `${article.slug} está incluido en el sitemap.`);
     assert(articleWords >= 900 && articleWords <= 1400, `${article.slug} conserva profundidad editorial de 900 a 1,400 palabras.`);
   });

@@ -72,7 +72,7 @@
 - Se elimina el ancho mínimo global y se añaden ajustes para viewports estrechos, permitiendo reflow equivalente a zoom elevado sin ocultar desbordamientos.
 - El control de planes anuncia su categoría mediante una región `aria-live`; Moodle sin URL queda fuera del orden de tabulación.
 - Escape cierra una pregunta frecuente abierta y descarga el iframe de YouTube cuando el foco está en sus controles; los botones nativos conservan Enter y Espacio.
-- YouTube usa una fachada de consentimiento: el iframe `youtube-nocookie.com` solo se crea después de activar «Cargar presentación en video».
+- YouTube usa una fachada de consentimiento: el iframe `youtube-nocookie.com` solo se crea después de activar «Reproducir presentación».
 - El build combina las hojas CSS para la página principal, manteniendo los archivos fuente modulares para desarrollo.
 - Netlify proporciona `URL` durante el build; con ella se generan canonical, `og:url`, imagen social, sitemap, robots y un grafo Schema.org sin inventar dominio.
 - HSTS queda retirado de la configuración hasta verificar el dominio definitivo, HTTPS y la estrategia de subdominios; no se usa `preload`.
@@ -108,8 +108,7 @@
 
 ## Fase de identidad y preparación de producción — 27 de noviembre de 2026
 
-- El favicon deja de reutilizar el logo institucional. La nueva identidad de pestaña es un monograma WI blanco sobre azul marino, sin símbolos ni adornos, con SVG fuente y rasterizados de 16, 32, 48 y 180 px más ICO multirresolución.
-- Los favicons se generan de forma reproducible con Node.js puro mediante `npm run generate:favicons`; no se añade ninguna dependencia.
+- Actualización posterior: todas las páginas usan el símbolo de libro existente del logo WALED como favicon. Los archivos WI se conservan, pero no se enlazan en las páginas.
 - La pregunta frecuente identifica literalmente un «certificado privado de capacitación emitido por Waled Innovations al cumplir los requisitos de aprobación» y conserva la aclaración de que no es un título ni reconocimiento oficial.
 - La nota del Hero se limita a describir la conversación inicial de 20 minutos para evitar confundirla con los 30 días de acceso a la plataforma.
 - Ambas categorías de planes se prerenderizan en producción y se exponen como paneles de pestañas estándar. El panel individual permanece oculto hasta seleccionarlo, pero su contenido ya está en el HTML y es accesible mediante la misma interacción visible, sin cloaking.

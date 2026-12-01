@@ -12,7 +12,9 @@
     whatsappWebUrl: "https://web.whatsapp.com/",
     whatsappMessages: {
       meeting: "Hola, quisiera agendar una reunión para conocer la capacitación digital docente.",
-      plan: "Hola, estoy interesado en el {plan}."
+      plan: "Hola, estoy interesado en el {plan}.",
+      schoolWebsite: "Hola, estoy interesado en conocer más sobre el servicio de desarrollo de páginas web para colegios de WALED Innovations. Me gustaría solicitar información y una cotización.",
+      moodlePlatform: "Hola, estoy interesado en conocer más sobre las plataformas virtuales de aprendizaje Moodle de WALED Innovations. Me gustaría recibir información y una cotización."
     },
     planCategories: {
       institutional: {

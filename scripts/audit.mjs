@@ -85,6 +85,35 @@ assert(sourceHtml.includes('href="#contenido"'), "Existe enlace para saltar al c
 assert(config.moodleUrl === "" && configCode.includes("TODO: Configurar aquí la URL definitiva"), "Moodle continúa sin URL inventada y conserva su TODO.");
 assert(config.whatsappNumber === "", "No se inventó un número de WhatsApp.");
 assert(sourceHtml.includes("data-video-embed") && !sourceHtml.includes('<iframe src="https://www.youtube'), "YouTube no se solicita antes del consentimiento.");
+const digitalProductsSection = sourceHtml.match(/<section class="digital-products\b[\s\S]*?<\/section>/)?.[0] || "";
+assert(
+  sourceHtml.indexOf('id="planes"') < sourceHtml.indexOf('id="soluciones-digitales"')
+    && sourceHtml.indexOf('id="soluciones-digitales"') < sourceHtml.indexOf('id="preguntas"')
+    && sourceHtml.includes('href="#soluciones-digitales"'),
+  "Otros productos y soluciones digitales aparece después de los planes y tiene navegación propia."
+);
+assert(
+  (digitalProductsSection.match(/<article class="digital-product-card"/g) || []).length === 2
+    && digitalProductsSection.includes("Páginas web a la medida")
+    && digitalProductsSection.includes("Plataformas virtuales de aprendizaje")
+    && digitalProductsSection.includes('data-whatsapp-message="schoolWebsite"')
+    && digitalProductsSection.includes('data-whatsapp-message="moodlePlatform"'),
+  "La sección contiene únicamente los dos productos comerciales solicitados y sus claves de contacto."
+);
+assert(
+  !/Q\s?\d|\$\s?\d|usuarios|almacenamiento|módulos|características técnicas/i.test(digitalProductsSection),
+  "La sección de productos no publica precios ni especificaciones no definidas."
+);
+assert(
+  config.whatsappMessages.schoolWebsite === "Hola, estoy interesado en conocer más sobre el servicio de desarrollo de páginas web para colegios de WALED Innovations. Me gustaría solicitar información y una cotización."
+    && config.whatsappMessages.moodlePlatform === "Hola, estoy interesado en conocer más sobre las plataformas virtuales de aprendizaje Moodle de WALED Innovations. Me gustaría recibir información y una cotización.",
+  "La configuración contiene el mensaje indicado para cada producto."
+);
+assert(
+  readFileSync(join(root, "js/main.js"), "utf8").includes('getAttribute("data-whatsapp-message")')
+    && readFileSync(join(root, "js/main.js"), "utf8").includes("config.whatsappMessages[productMessage]"),
+  "Los CTA de productos reutilizan la lógica de WhatsApp y su configuración de mensajes."
+);
 assert(sourceHtml.includes('data-moodle role="link" aria-disabled="true"') && sourceHtml.includes('tabindex="-1"'), "Moodle sin URL queda fuera del orden de tabulación.");
 assert(sourceHtml.includes('aria-live="polite"') && sourceHtml.includes("data-plan-status"), "Los cambios de categoría tienen anuncio accesible.");
 assert(sourceHtml.includes('class="nav-toggle"') && sourceHtml.includes('aria-controls="site-nav"'), "El menú móvil tiene un control accesible asociado.");
@@ -99,8 +128,9 @@ assert(
   "El formulario estático contiene la configuración requerida por Netlify Forms."
 );
 assert(
-  ["nombre", "correo", "institucion", "mensaje"].every((name) => sourceHtml.includes(`name="${name}"`))
+  ["nombre", "correo", "telefono", "institucion", "mensaje"].every((name) => sourceHtml.includes(`name="${name}"`))
     && sourceHtml.includes('type="email" name="correo"')
+    && sourceHtml.includes('type="tel" name="telefono"')
     && sourceHtml.includes('textarea name="mensaje"'),
   "Todos los campos de contacto tienen nombre y semántica adecuada."
 );
@@ -149,7 +179,7 @@ assert(blankLinks.every((link) => /rel="[^"]*noopener[^"]*"/.test(link)), "Todo 
   assert(!existsSync(join(dist, entry)), `${entry} no se publica.`);
 });
 
-["404.html", "robots.txt", "articulos/index.html", "gracias/index.html", "assets/icons/favicon.svg", "assets/icons/favicon.ico", "assets/icons/favicon-16x16.png", "assets/icons/favicon-32x32.png", "assets/icons/favicon-48x48.png", "assets/icons/apple-touch-icon.png"].forEach((entry) => {
+["404.html", "robots.txt", "articulos/index.html", "gracias/index.html", "assets/icons/blog-favicon.ico", "assets/icons/blog-favicon-16.png", "assets/icons/blog-favicon-32.png", "assets/icons/blog-favicon-48.png", "assets/icons/blog-apple-touch-icon.png"].forEach((entry) => {
   assert(existsSync(join(dist, entry)) && statSync(join(dist, entry)).size > 0, `${entry} está incluido en producción.`);
 });
 
@@ -190,10 +220,10 @@ assert(
 assert(!existsSync(join(dist, "docs", "legal", "CONTRATO_PRESTACION_SERVICIOS_INSTITUCIONES.md")), "El contrato institucional privado no se publica.");
 
 const faviconFiles = [
-  ["favicon-16x16.png", 16],
-  ["favicon-32x32.png", 32],
-  ["favicon-48x48.png", 48],
-  ["apple-touch-icon.png", 180]
+  ["blog-favicon-16.png", 16],
+  ["blog-favicon-32.png", 32],
+  ["blog-favicon-48.png", 48],
+  ["blog-apple-touch-icon.png", 180]
 ];
 faviconFiles.forEach(([filename, expectedSize]) => {
   const data = readFileSync(join(dist, "assets", "icons", filename));
@@ -204,16 +234,16 @@ faviconFiles.forEach(([filename, expectedSize]) => {
     `${filename} es un PNG de ${expectedSize} × ${expectedSize}.`
   );
 });
-const ico = readFileSync(join(dist, "assets", "icons", "favicon.ico"));
+const ico = readFileSync(join(dist, "assets", "icons", "blog-favicon.ico"));
 assert(ico.readUInt16LE(0) === 0 && ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 3, "favicon.ico contiene los tamaños 16, 32 y 48 px.");
 const faviconReferences = [sourceHtml, notFoundHtml, legalHtml, articlesHtml, thanksHtml].join("\n");
 assert(
-  faviconReferences.includes("assets/icons/favicon.ico")
-    && faviconReferences.includes("assets/icons/favicon.svg")
-    && faviconReferences.includes("assets/icons/apple-touch-icon.png")
-    && !faviconReferences.includes('rel="icon" type="image/png" href="img/waled-logo-vertical-color.png"')
-    && !faviconReferences.includes('rel="icon" type="image/png" href="../img/waled-logo-vertical-color.png"'),
-  "Todas las páginas enlazan la familia WI y ninguna conserva el logo anterior como favicon."
+  faviconReferences.includes("assets/icons/blog-favicon.ico")
+    && faviconReferences.includes("assets/icons/blog-favicon-48.png")
+    && faviconReferences.includes("assets/icons/blog-apple-touch-icon.png")
+    && !faviconReferences.includes("assets/icons/favicon.svg")
+    && !faviconReferences.includes("assets/icons/favicon.ico"),
+  "Todas las páginas enlazan el favicon del símbolo de WALED y no usan el monograma WI."
 );
 
 assert(existsSync(join(dist, "css/site.css")) && statSync(join(dist, "css/site.css")).size > 0, "Producción combina los estilos en una sola hoja CSS.");

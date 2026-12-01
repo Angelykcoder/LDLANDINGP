@@ -220,7 +220,15 @@ details.appendChild(summary);
 
 const moodle = new Element("a");
 moodle.setAttribute("data-moodle", "");
-document.roots.push(description, planStatus, institutionalTab, individualTab, institutionalPanel, individualPanel, videoEmbed, details, moodle);
+const websiteQuote = new Element("a");
+websiteQuote.setAttribute("data-whatsapp", "");
+websiteQuote.setAttribute("data-whatsapp-message", "schoolWebsite");
+websiteQuote.setAttribute("data-whatsapp-label", "páginas web a la medida");
+const moodleQuote = new Element("a");
+moodleQuote.setAttribute("data-whatsapp", "");
+moodleQuote.setAttribute("data-whatsapp-message", "moodlePlatform");
+moodleQuote.setAttribute("data-whatsapp-label", "plataformas virtuales de aprendizaje Moodle");
+document.roots.push(description, planStatus, institutionalTab, individualTab, institutionalPanel, individualPanel, videoEmbed, details, moodle, websiteQuote, moodleQuote);
 
 const window = { LD: {} };
 const context = vm.createContext({ window, document, console });
@@ -247,6 +255,10 @@ assert(planStatus.textContent === "Mostrando planes individuales.", "El estado a
 assert(individualGrid.children[0].querySelector("[data-whatsapp-plan]").getAttribute("data-whatsapp-plan") === "Plan Esencial Individual de Q175", "El CTA individual identifica categoría, plan y precio.");
 assert(individualGrid.children[0].querySelector("[data-whatsapp-plan]").getAttribute("href") === "https://web.whatsapp.com/", "El CTA reutiliza el fallback de WhatsApp configurado.");
 assert(individualGrid.children[0].querySelector("[data-whatsapp-plan]").getAttribute("aria-label").includes("Plan Esencial Individual de Q175"), "El enlace accesible conserva el producto individual seleccionado.");
+assert(websiteQuote.getAttribute("href") === "https://web.whatsapp.com/" && websiteQuote.getAttribute("aria-label").includes("páginas web a la medida"), "El CTA web conserva el contexto del producto al usar el fallback configurado.");
+assert(moodleQuote.getAttribute("href") === "https://web.whatsapp.com/" && moodleQuote.getAttribute("aria-label").includes("plataformas virtuales de aprendizaje Moodle"), "El CTA Moodle conserva el contexto del producto al usar el fallback configurado.");
+assert(window.LD.config.whatsappMessages.schoolWebsite.includes("desarrollo de páginas web para colegios"), "El mensaje de cotización web corresponde al producto.");
+assert(window.LD.config.whatsappMessages.moodlePlatform.includes("plataformas virtuales de aprendizaje Moodle"), "El mensaje de información corresponde a Moodle.");
 
 individualTab.dispatchEvent({ type: "keydown", key: "ArrowLeft" });
 assert(!institutionalPanel.hasAttribute("hidden") && individualPanel.hasAttribute("hidden"), "El selector permite volver con teclado a Institucionales.");

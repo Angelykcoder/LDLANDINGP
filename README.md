@@ -21,7 +21,7 @@ La implementación actual incluye:
 - Formulario de contacto HTML preparado para Netlify Forms, con validación nativa, honeypot y página de confirmación `/gracias/`.
 - Diseño responsive validado entre 375 px y 1920 px.
 - SEO técnico, metadatos sociales, canonical, sitemap, robots y JSON-LD generados durante el build.
-- Favicon tipográfico WI independiente del logo institucional, disponible en SVG, ICO, PNG y formato Apple Touch.
+- Favicon del símbolo de libro del logo WALED, disponible en ICO, PNG y formato Apple Touch.
 - Carga de YouTube únicamente después de la decisión expresa del visitante y mediante `youtube-nocookie.com`.
 - Cabeceras de seguridad para Netlify. El repositorio no configura HSTS, pero la respuesta pública actual incluye `includeSubDomains` y `preload`; esta política externa debe revisarse antes del lanzamiento oficial.
 - Footer con seis documentos públicos de referencia y un contrato institucional privado, basados en el expediente v0.3.
@@ -34,9 +34,9 @@ El detalle de esta intervención, los pendientes y las limitaciones están en [d
 
 ## Favicon y logo en las pestañas
 
-El navegador usa la familia WI de `assets/icons/` como favicon. `index.html`, `404.html` y `legal/index.html` enlazan ICO, SVG, PNG de 16/32/48 px y Apple Touch de 180 px; el build los copia a `dist/assets/icons/` y las pruebas validan formato, dimensiones y respuesta HTTP 200.
+Todas las páginas usan el símbolo de libro del logo WALED desde `assets/icons/blog-favicon-*`. Se enlazan ICO, PNG de 16/32/48 px y Apple Touch de 180 px, también en los artículos anidados; las pruebas validan formato, dimensiones y rutas.
 
-Los archivos rasterizados se pueden reproducir sin dependencias con `npm.cmd run generate:favicons`. El logo horizontal e institucional no se modifica ni se usa como favicon.
+El logo institucional completo se conserva sin cambios. El símbolo de libro ya existente se usa como favicon porque mantiene legibilidad en el tamaño reducido de la pestaña.
 
 Después de publicar una nueva versión, el navegador puede conservar el icono anterior en caché. En ese caso se debe hacer una recarga completa o limpiar la caché del sitio. La aparición del favicon en resultados de Google Search depende además de que Google vuelva a rastrear el dominio y no es inmediata.
 
@@ -102,7 +102,7 @@ gracias/                           Confirmación no indexable del formulario
 css/                               Estilos fuente
 js/                                Configuración e interacciones
 img/                               Imágenes y logo
-assets/icons/                      Familia de favicon WI
+assets/icons/                      Favicon del símbolo de libro WALED y recursos históricos
 legal/                             Borradores legales públicos con noindex
 content/business/                  Datos empresariales confirmados y pendientes
 content/legal/                     Inventario de documentos legales

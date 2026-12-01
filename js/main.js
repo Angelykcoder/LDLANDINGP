@@ -21,7 +21,11 @@
     var fallbackUrl = config.whatsappWebUrl || "https://web.whatsapp.com/";
     document.querySelectorAll("[data-whatsapp]").forEach(function (link) {
       var planName = link.getAttribute("data-whatsapp-plan");
-      var message = planName
+      var productMessage = link.getAttribute("data-whatsapp-message");
+      var productLabel = link.getAttribute("data-whatsapp-label");
+      var message = productMessage && config.whatsappMessages[productMessage]
+        ? config.whatsappMessages[productMessage]
+        : planName
         ? config.whatsappMessages.plan.replace("{plan}", planName)
         : config.whatsappMessages.meeting;
 
@@ -46,6 +50,9 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.hidden = false;
+      if (!digits && productLabel) {
+        link.setAttribute("aria-label", "Abrir WhatsApp Web para consultar sobre " + productLabel + ". Abre en una pestaña nueva.");
+      }
 
       var channelDescription = link.querySelector(".contact-channel__copy small");
       if (channelDescription) {
