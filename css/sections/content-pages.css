@@ -128,11 +128,6 @@
   padding-block: 0;
 }
 
-.blog-header .content-page__brand img {
-  width: clamp(9.5rem, 16vw, 12.25rem);
-  height: auto;
-}
-
 .blog-header nav,
 .blog-footer {
   display: flex;
@@ -516,7 +511,7 @@
   }
 
   .content-page__brand img {
-    width: 8rem;
+    width: 9.5rem;
   }
 
   .content-page__actions .button {
@@ -529,5 +524,11 @@
 
   .article-cta__actions .button {
     width: 100%;
+  }
+}
+
+@media (max-width: 22rem) {
+  .content-page__brand img {
+    width: 7.25rem;
   }
 }

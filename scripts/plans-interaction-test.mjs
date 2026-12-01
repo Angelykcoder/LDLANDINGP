@@ -275,6 +275,7 @@ assert(window.LD.config.whatsappMessages.moodlePlatform.includes("plataformas vi
 digitalTab.click();
 assert(individualPanel.hasAttribute("hidden") && !digitalPanel.hasAttribute("hidden"), "La tercera opción muestra productos y oculta los planes individuales.");
 assert(digitalTab.getAttribute("aria-selected") === "true" && planStatus.textContent === "Mostrando otros productos y soluciones digitales.", "El estado accesible identifica los productos seleccionados.");
+assert(digitalPanel.classList.contains("is-active") && digitalPanel.getAttribute("aria-hidden") === "false", "El panel de productos recibe el estado de visualización activo.");
 
 digitalTab.dispatchEvent({ type: "keydown", key: "ArrowLeft" });
 assert(!individualPanel.hasAttribute("hidden") && digitalPanel.hasAttribute("hidden"), "El selector permite volver con teclado de productos a Individuales.");

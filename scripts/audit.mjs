@@ -89,7 +89,6 @@ const digitalProductsSection = sourceHtml.match(/<section class="digital-product
 assert(
   sourceHtml.indexOf('id="planes"') < sourceHtml.indexOf('id="soluciones-digitales"')
     && sourceHtml.indexOf('id="soluciones-digitales"') < sourceHtml.indexOf('id="preguntas"')
-    && sourceHtml.includes('href="#soluciones-digitales"')
     && sourceHtml.includes('data-plan-category="digital-products"')
     && sourceHtml.includes('data-plan-panel="digital-products"'),
   "Otros productos aparece como una tercera opción del selector después de los planes."
@@ -101,6 +100,12 @@ assert(
     && digitalProductsSection.includes('data-whatsapp-message="schoolWebsite"')
     && digitalProductsSection.includes('data-whatsapp-message="moodlePlatform"'),
   "La sección contiene únicamente los dos productos comerciales solicitados y sus claves de contacto."
+);
+assert(
+  digitalProductsSection.includes('src="img/school-website-campus.jpg"')
+    && digitalProductsSection.includes('src="img/virtual-learning.jpg"')
+    && (digitalProductsSection.match(/<img /g) || []).length === 2,
+  "Las dos tarjetas cargan imágenes fotográficas locales de servicios educativos."
 );
 assert(
   !/Q\s?\d|\$\s?\d|usuarios|almacenamiento|módulos|características técnicas/i.test(digitalProductsSection),
@@ -119,7 +124,8 @@ assert(
 assert(sourceHtml.includes('data-moodle role="link" aria-disabled="true"') && sourceHtml.includes('tabindex="-1"'), "Moodle sin URL queda fuera del orden de tabulación.");
 assert(sourceHtml.includes('aria-live="polite"') && sourceHtml.includes("data-plan-status"), "Los cambios de categoría tienen anuncio accesible.");
 assert(sourceHtml.includes('class="nav-toggle"') && sourceHtml.includes('aria-controls="site-nav"'), "El menú móvil tiene un control accesible asociado.");
-assert(sourceHtml.includes('href="articulos/"') && articlesHtml.includes("Artículos y recursos"), "El menú enlaza la página independiente de artículos.");
+const siteNavigation = sourceHtml.match(/<nav class="site-nav"[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
+assert(sourceHtml.includes('href="articulos/"') && articlesHtml.includes("Artículos y recursos") && !siteNavigation.includes("Otros productos"), "El menú conserva artículos y no duplica Otros productos en el encabezado.");
 assert(
   sourceHtml.includes('name="consulta-contacto"')
     && sourceHtml.includes('method="POST"')

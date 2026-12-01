@@ -58,6 +58,16 @@
   border-radius: var(--radius-card);
 }
 
+.plans__panel[hidden] {
+  display: none !important;
+}
+
+.plans__panel.is-active {
+  display: block;
+  visibility: visible;
+  opacity: 1;
+}
+
 .plans__panel:focus {
   outline: none;
 }

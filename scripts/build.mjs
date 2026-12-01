@@ -27,6 +27,7 @@ const copy = (source, destination = source) => {
 ["404.html", "css", "js", "assets", "legal", "gracias"].forEach((entry) => copy(entry));
 [
   "img/waled-logo-horizontal.svg", "img/waled-logo-vertical-color.png",
+  "img/school-website-campus.jpg", "img/virtual-learning.jpg",
   "img/office365-que-es-para-que-sirve.png", "img/google-workspace-apps.png",
   "img/contenido-multimedia.jpg", "img/ia-aplicada.jpg",
   "img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif",

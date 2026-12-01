@@ -234,6 +234,12 @@ try {
     digitalTab.click();
     const digitalPanel = document.querySelector('[data-plan-panel="digital-products"]');
     const digitalCards = digitalSection ? [...digitalSection.querySelectorAll(".digital-product-card")] : [];
+    await Promise.all(digitalCards.map((card) => {
+      const image = card.querySelector("img");
+      image.loading = "eager";
+      return image.decode();
+    }));
+    await new Promise((resolve) => setTimeout(resolve, 500));
     const digitalLinks = digitalCards.map((card) => card.querySelector("[data-whatsapp-message]"));
     return {
       faviconResponses,
@@ -241,6 +247,15 @@ try {
       digitalProducts: {
         cardCount: digitalCards.length,
         tabVisible: digitalTab.getAttribute("aria-selected") === "true" && !digitalPanel.hidden,
+        cardsVisible: digitalCards.length === 2 && digitalCards.every((card) => {
+          const rect = card.getBoundingClientRect();
+          const style = getComputedStyle(card);
+          return rect.width > 0 && rect.height > 0 && style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity) > 0;
+        }),
+        imagesLoaded: digitalCards.every((card) => {
+          const image = card.querySelector("img");
+          return image && image.complete && image.naturalWidth > 0;
+        }),
         afterPlans: Boolean(document.querySelector("#planes")?.compareDocumentPosition(digitalSection) & Node.DOCUMENT_POSITION_FOLLOWING),
         beforeFaq: Boolean(digitalSection?.compareDocumentPosition(document.querySelector("#preguntas")) & Node.DOCUMENT_POSITION_FOLLOWING),
         labels: digitalLinks.map((link) => link?.textContent.trim()),
@@ -391,6 +406,8 @@ try {
     || siteChecks.planSwitcher.prices.join(",") !== "Q175,Q275,Q375"
     || siteChecks.digitalProducts.cardCount !== 2
     || !siteChecks.digitalProducts.tabVisible
+    || !siteChecks.digitalProducts.cardsVisible
+    || !siteChecks.digitalProducts.imagesLoaded
     || !siteChecks.digitalProducts.afterPlans
     || !siteChecks.digitalProducts.beforeFaq
     || siteChecks.digitalProducts.labels.join(",") !== "Solicitar cotización,Solicitar información"
