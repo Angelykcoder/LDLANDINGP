@@ -190,6 +190,11 @@ individualTab.id = "plans-tab-individual";
 individualTab.setAttribute("data-plan-category", "individual");
 individualTab.setAttribute("aria-selected", "false");
 
+const digitalTab = new Element("button");
+digitalTab.id = "plans-tab-digital-products";
+digitalTab.setAttribute("data-plan-category", "digital-products");
+digitalTab.setAttribute("aria-selected", "false");
+
 const institutionalPanel = new Element("div");
 institutionalPanel.className = "plans__panel";
 institutionalPanel.setAttribute("data-plan-panel", "institutional");
@@ -204,6 +209,13 @@ individualPanel.setAttribute("hidden", "");
 const individualGrid = new Element("div");
 individualGrid.setAttribute("data-render-plans", "individual");
 individualPanel.appendChild(individualGrid);
+
+const digitalPanel = new Element("div");
+digitalPanel.setAttribute("data-plan-panel", "digital-products");
+digitalPanel.setAttribute("hidden", "");
+const digitalGrid = new Element("div");
+digitalGrid.className = "digital-products__grid";
+digitalPanel.appendChild(digitalGrid);
 
 const videoEmbed = new Element("div");
 videoEmbed.setAttribute("data-video-embed", "");
@@ -228,7 +240,7 @@ const moodleQuote = new Element("a");
 moodleQuote.setAttribute("data-whatsapp", "");
 moodleQuote.setAttribute("data-whatsapp-message", "moodlePlatform");
 moodleQuote.setAttribute("data-whatsapp-label", "plataformas virtuales de aprendizaje Moodle");
-document.roots.push(description, planStatus, institutionalTab, individualTab, institutionalPanel, individualPanel, videoEmbed, details, moodle, websiteQuote, moodleQuote);
+document.roots.push(description, planStatus, institutionalTab, individualTab, digitalTab, institutionalPanel, individualPanel, digitalPanel, videoEmbed, details, moodle, websiteQuote, moodleQuote);
 
 const window = { LD: {} };
 const context = vm.createContext({ window, document, console });
@@ -260,6 +272,12 @@ assert(moodleQuote.getAttribute("href") === "https://web.whatsapp.com/" && moodl
 assert(window.LD.config.whatsappMessages.schoolWebsite.includes("desarrollo de páginas web para colegios"), "El mensaje de cotización web corresponde al producto.");
 assert(window.LD.config.whatsappMessages.moodlePlatform.includes("plataformas virtuales de aprendizaje Moodle"), "El mensaje de información corresponde a Moodle.");
 
+digitalTab.click();
+assert(individualPanel.hasAttribute("hidden") && !digitalPanel.hasAttribute("hidden"), "La tercera opción muestra productos y oculta los planes individuales.");
+assert(digitalTab.getAttribute("aria-selected") === "true" && planStatus.textContent === "Mostrando otros productos y soluciones digitales.", "El estado accesible identifica los productos seleccionados.");
+
+digitalTab.dispatchEvent({ type: "keydown", key: "ArrowLeft" });
+assert(!individualPanel.hasAttribute("hidden") && digitalPanel.hasAttribute("hidden"), "El selector permite volver con teclado de productos a Individuales.");
 individualTab.dispatchEvent({ type: "keydown", key: "ArrowLeft" });
 assert(!institutionalPanel.hasAttribute("hidden") && individualPanel.hasAttribute("hidden"), "El selector permite volver con teclado a Institucionales.");
 assert(document.activeElement === institutionalTab, "La navegación por flechas mueve el foco al tab activo.");

@@ -230,6 +230,9 @@ try {
     };
     const localFragmentLinks = [...document.querySelectorAll('a[href^="#"]')];
     const digitalSection = document.querySelector("#soluciones-digitales");
+    const digitalTab = document.querySelector('[data-plan-category="digital-products"]');
+    digitalTab.click();
+    const digitalPanel = document.querySelector('[data-plan-panel="digital-products"]');
     const digitalCards = digitalSection ? [...digitalSection.querySelectorAll(".digital-product-card")] : [];
     const digitalLinks = digitalCards.map((card) => card.querySelector("[data-whatsapp-message]"));
     return {
@@ -237,6 +240,7 @@ try {
       planSwitcher,
       digitalProducts: {
         cardCount: digitalCards.length,
+        tabVisible: digitalTab.getAttribute("aria-selected") === "true" && !digitalPanel.hidden,
         afterPlans: Boolean(document.querySelector("#planes")?.compareDocumentPosition(digitalSection) & Node.DOCUMENT_POSITION_FOLLOWING),
         beforeFaq: Boolean(digitalSection?.compareDocumentPosition(document.querySelector("#preguntas")) & Node.DOCUMENT_POSITION_FOLLOWING),
         labels: digitalLinks.map((link) => link?.textContent.trim()),
@@ -327,7 +331,7 @@ try {
           responsiveImages: [...document.querySelectorAll(".article-card img")].every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
           altText: images.filter((image) => image.closest("main")).every((image) => image.alt.trim()),
           imagesLoaded, iconsAvailable, iconCount: icons.length, linksAvailable,
-          logo: document.querySelector(".blog-header img")?.getAttribute("src").endsWith("/img/waled-logo-vertical-color.png"),
+          logo: document.querySelector(".blog-header img")?.getAttribute("src").endsWith("/img/waled-logo-horizontal.svg"),
           fits: document.documentElement.scrollWidth === viewport,
           video: video ? video.loading === "lazy" && video.src === "https://www.youtube-nocookie.com/embed/iAxIAK0i0DI"
             && video.title.includes("Google Classroom") && video.getBoundingClientRect().right <= viewport
@@ -386,6 +390,7 @@ try {
     || siteChecks.planSwitcher.individualCards !== 3
     || siteChecks.planSwitcher.prices.join(",") !== "Q175,Q275,Q375"
     || siteChecks.digitalProducts.cardCount !== 2
+    || !siteChecks.digitalProducts.tabVisible
     || !siteChecks.digitalProducts.afterPlans
     || !siteChecks.digitalProducts.beforeFaq
     || siteChecks.digitalProducts.labels.join(",") !== "Solicitar cotización,Solicitar información"

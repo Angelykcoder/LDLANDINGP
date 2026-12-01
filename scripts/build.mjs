@@ -92,7 +92,7 @@ if (siteUrl) {
 
 
 const blogBrand = "WALED Innovations";
-const blogLogo = "img/waled-logo-vertical-color.png";
+const blogLogo = "img/waled-logo-horizontal.svg";
 const blogTitle = `Artículos de tecnología educativa | ${blogBrand}`;
 
 const blogIcons = (prefix) => `
@@ -122,7 +122,7 @@ const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body 
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="content-page__header blog-header">
     <a class="content-page__brand" href="${prefix}" aria-label="${blogBrand}, inicio">
-      <img src="${prefix}${blogLogo}" alt="" width="1773" height="1800">
+      <img src="${prefix}${blogLogo}" alt="" width="463" height="140">
     </a>
     <nav aria-label="Navegación de la biblioteca">
       <a class="content-page__back" href="${prefix}">Inicio</a>

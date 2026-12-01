@@ -129,7 +129,7 @@
 }
 
 .blog-header .content-page__brand img {
-  width: clamp(3.5rem, 7vw, 4.5rem);
+  width: clamp(9.5rem, 16vw, 12.25rem);
   height: auto;
 }
 

@@ -89,8 +89,10 @@ const digitalProductsSection = sourceHtml.match(/<section class="digital-product
 assert(
   sourceHtml.indexOf('id="planes"') < sourceHtml.indexOf('id="soluciones-digitales"')
     && sourceHtml.indexOf('id="soluciones-digitales"') < sourceHtml.indexOf('id="preguntas"')
-    && sourceHtml.includes('href="#soluciones-digitales"'),
-  "Otros productos y soluciones digitales aparece después de los planes y tiene navegación propia."
+    && sourceHtml.includes('href="#soluciones-digitales"')
+    && sourceHtml.includes('data-plan-category="digital-products"')
+    && sourceHtml.includes('data-plan-panel="digital-products"'),
+  "Otros productos aparece como una tercera opción del selector después de los planes."
 );
 assert(
   (digitalProductsSection.match(/<article class="digital-product-card"/g) || []).length === 2

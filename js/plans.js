@@ -76,6 +76,25 @@
   }
 
   function renderCategory(categoryKey, animate) {
+    if (categoryKey === "digital-products") {
+      var productsPanel = document.querySelector('[data-plan-panel="digital-products"]');
+      var productsGrid = document.querySelector(".digital-products__grid");
+      var productsDescription = document.querySelector("[data-plan-category-description]");
+      var productsStatus = document.querySelector("[data-plan-status]");
+      if (!productsPanel || !productsGrid) return;
+
+      if (productsDescription) productsDescription.textContent = "Conoce productos y soluciones digitales para instituciones educativas.";
+      if (productsStatus) productsStatus.textContent = "Mostrando otros productos y soluciones digitales.";
+      updateTabs(categoryKey);
+      if (animate) {
+        productsGrid.classList.remove("plans__grid--entering");
+        void productsGrid.offsetWidth;
+        productsGrid.classList.add("plans__grid--entering");
+      }
+      if (typeof window.LD.applyWhatsAppLinks === "function") window.LD.applyWhatsAppLinks();
+      return;
+    }
+
     var config = window.LD.config;
     var categories = config && config.planCategories;
     var category = categories && categories[categoryKey];
@@ -130,6 +149,17 @@
         activateTab(tab, false);
       });
       tab.addEventListener("keydown", handleTabKeydown);
+    });
+
+    document.querySelectorAll('a[href="#soluciones-digitales"]').forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        renderCategory("digital-products", true);
+        var plansSection = document.querySelector("#planes");
+        if (plansSection && typeof plansSection.scrollIntoView === "function") {
+          plansSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
     });
 
     renderCategory("institutional", false);
