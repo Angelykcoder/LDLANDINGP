@@ -93,6 +93,7 @@ try {
   articles.slice(1).forEach((article) => assert(pillarHtml.includes(`../${article.slug}/`), `El artículo pilar enlaza ${article.slug}.`));
   assert(robots.includes("Sitemap: https://example.com/sitemap.xml"), "robots.txt anuncia el sitemap.");
   assert(existsSync(join(root, "dist", "img", "producto-ia-aplicada.jpg")), "La imagen social existe en producción.");
+  assert(readFileSync(join(root, "dist", "google68889c5d24e8e40f.html"), "utf8") === readFileSync(join(root, "google68889c5d24e8e40f.html"), "utf8"), "El HTML de verificación de Google se conserva en la raíz publicada.");
 } finally {
   runBuild(process.env);
 }

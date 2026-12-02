@@ -24,7 +24,7 @@ const copy = (source, destination = source) => {
   mkdirSync(dirname(target), { recursive: true });
   cpSync(join(root, source), target, { recursive: true });
 };
-["404.html", "css", "js", "assets", "legal", "gracias"].forEach((entry) => copy(entry));
+["404.html", "google68889c5d24e8e40f.html", "css", "js", "assets", "legal", "gracias"].forEach((entry) => copy(entry));
 [
   "img/marca-waled-logo-horizontal.svg", "img/marca-waled-logo-vertical-color.png",
   "img/producto-pagina-web-colegio-campus.jpg", "img/producto-plataforma-moodle.jpg",
