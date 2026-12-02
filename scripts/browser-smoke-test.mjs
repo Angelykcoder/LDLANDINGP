@@ -325,8 +325,8 @@ try {
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth,
       columns: getComputedStyle(document.querySelector(".article-grid")).gridTemplateColumns.split(" ").length,
-      cards: document.querySelectorAll("[data-article-card]").length,
-      searchWidth: Math.round(document.querySelector(".articles-search").getBoundingClientRect().width)
+      cards: document.querySelectorAll(".article-card").length,
+      firstArticle: document.querySelector(".article-card__link")?.getAttribute("href")
     }))()`));
   }
   await client.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -334,30 +334,11 @@ try {
   await delay(350);
   const archive = await evaluate(client, `(async () => {
     const images = [...document.images];
-    const initiallyLazy = images.every((image) => image.loading === "lazy" && image.width === 480 && image.height === 270);
+    const loadingOptimized = images[0]?.fetchPriority === "high"
+      && images.slice(1).every((image) => image.loading === "lazy")
+      && images.every((image) => image.width === 480 && image.height === 270);
     for (const image of images) image.loading = "eager";
     const imagesLoaded = (await Promise.allSettled(images.map((image) => image.decode()))).every((result) => result.status === "fulfilled");
-    const search = document.querySelector("[data-article-search]");
-    const chips = [...document.querySelectorAll("[data-article-category]")];
-    const presence = chips.find((chip) => chip.textContent.trim() === "Presencia digital");
-    presence?.click();
-    const categoryFilter = presence?.getAttribute("aria-pressed") === "true"
-      && document.querySelectorAll("[data-article-card]:not([hidden])").length === 1;
-    search.value = "sin resultados codex";
-    search.dispatchEvent(new Event("input", { bubbles: true }));
-    const noResults = !document.querySelector("[data-article-empty]").hidden
-      && document.querySelector("[data-article-empty]").textContent.includes("No se encontraron artículos");
-    search.value = "";
-    search.dispatchEvent(new Event("input", { bubbles: true }));
-    chips.find((chip) => chip.textContent.trim() === "Todos")?.click();
-    const allRestored = document.querySelectorAll("[data-article-card]:not([hidden])").length === ${blogArticles.length}
-      && document.querySelector("[data-article-empty]").hidden;
-    const header = document.querySelector(".articles-header");
-    const searchRect = search.getBoundingClientRect();
-    const logoRect = header.querySelector(".articles-header__brand").getBoundingClientRect();
-    const footer = document.querySelector(".articles-footer");
-    const footerSocial = [...footer.querySelectorAll(".articles-footer__social a")];
-    const footerLinks = [...footer.querySelectorAll(".articles-footer__links a")].map((link) => link.textContent.trim());
     const columns = getComputedStyle(document.querySelector(".article-grid")).gridTemplateColumns.split(" ").length;
     const cardLinks = [...document.querySelectorAll(".article-card__link")];
     const destinations = cardLinks.map((link) => new URL(link.href).pathname);
@@ -368,20 +349,13 @@ try {
       h1: document.querySelectorAll("h1").length,
       heading: document.querySelector("h1")?.textContent.trim(),
       cardCount: cardLinks.length,
-      categories: chips.map((chip) => chip.textContent.trim()),
       columns,
       destinations,
+      firstArticle: cardLinks[0] ? new URL(cardLinks[0].href).pathname : "",
       labels: cardLinks.every((link) => link.getAttribute("aria-label")?.startsWith("Leer artículo")),
       responsiveImages: images.every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
       altText: images.every((image) => image.alt.trim()),
-      initiallyLazy, imagesLoaded, linksAvailable,
-      categoryFilter, noResults, allRestored,
-      searchLabel: document.querySelector('label[for="article-search"]')?.textContent.includes("Buscar artículos"),
-      searchFullWidth: searchRect.width >= 280,
-      logoCentered: Math.abs((logoRect.left + logoRect.width / 2) - (innerWidth / 2)) < 2,
-      footerHeight: footer.getBoundingClientRect().height,
-      socialLabels: footerSocial.map((link) => link.getAttribute("aria-label")),
-      footerLinks,
+      loadingOptimized, imagesLoaded, linksAvailable,
       fits: document.documentElement.scrollWidth === document.documentElement.clientWidth
     };
   })()`);
@@ -512,20 +486,15 @@ try {
     || archive.h1 !== 1
     || archive.heading !== "Artículos y recursos"
     || archive.cardCount !== blogArticles.length
-    || archive.categories.join("|") !== ["Todos", "Estrategia educativa", "Desarrollo profesional", "Herramientas prácticas", "Uso responsable de IA", "Plataformas educativas", "Creación de contenido", "Evaluación educativa", "Presencia digital"].join("|")
-    || archive.columns !== 4
-    || !archive.labels || !archive.responsiveImages || !archive.altText || !archive.initiallyLazy
+    || archive.firstArticle !== "/articulos/importancia-pagina-web-colegio/"
+    || archive.columns !== 2
+    || !archive.labels || !archive.responsiveImages || !archive.altText || !archive.loadingOptimized
     || !archive.imagesLoaded || !archive.linksAvailable
-    || !archive.categoryFilter || !archive.noResults || !archive.allRestored
-    || !archive.searchLabel || !archive.searchFullWidth || !archive.logoCentered
-    || archive.footerHeight < 335
-    || archive.socialLabels.length !== 3
-    || archive.footerLinks.join(",") !== "Inicio,Artículos,Información legal"
     || !archive.fits
     || archiveViewports.some((viewport) => viewport.width !== viewport.scrollWidth
       || viewport.cards !== blogArticles.length
-      || viewport.columns !== (viewport.width < 768 ? 1 : viewport.width >= 1200 ? 4 : 2)
-      || viewport.searchWidth < (viewport.width < 768 ? viewport.width - 32 : 280))
+      || viewport.firstArticle !== "importancia-pagina-web-colegio/"
+      || viewport.columns !== (viewport.width <= 576 ? 1 : 2))
     || zoomFailed
     || thanks.heading !== "Recibimos tu consulta"
     || thanks.robots !== "noindex, follow"

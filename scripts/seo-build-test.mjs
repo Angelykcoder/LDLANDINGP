@@ -47,9 +47,9 @@ try {
   assert(articlesHtml.includes('property="og:url" content="https://example.com/articulos/"'), "La página de artículos genera og:url absoluto.");
   assert(sitemap.includes("<loc>https://example.com/articulos/</loc>"), "El sitemap contiene la página de artículos.");
   assert(articles.length === 9, "El manifiesto editorial contiene nueve artículos.");
-  assert(articlesHtml.includes('<meta charset="utf-8">') && (articlesHtml.match(/aria-label="Leer artículo:/g) || []).length === articles.length && (articlesHtml.match(/data-article-card/g) || []).length === articles.length && !hasDamagedText(articlesHtml), "El índice conserva sus nueve enlaces acentuados en UTF-8.");
+  assert(articlesHtml.includes('<meta charset="utf-8">') && (articlesHtml.match(/aria-label="Leer artículo:/g) || []).length === articles.length && !hasDamagedText(articlesHtml), "El índice conserva sus nueve enlaces acentuados en UTF-8.");
   assert(articlesHtml.includes("img/marca-waled-logo-horizontal.svg"), "El índice usa el logo horizontal del inicio de WALED Innovations.");
-  assert(articlesHtml.includes('placeholder="Buscar artículos"') && articlesHtml.includes('aria-label="Filtrar artículos por categoría"') && articlesHtml.includes('aria-live="polite"'), "El índice ofrece búsqueda, filtros de categoría y estado accesible sin resultados.");
+  assert(articlesHtml.indexOf('href="importancia-pagina-web-colegio/"') < articlesHtml.indexOf('href="innovacion-tecnologica-educacion/"') && articlesHtml.includes('alt="Directora de colegio revisa el sitio web institucional en una computadora"'), "La tarjeta del nuevo artículo aparece primero y conserva su texto alternativo.");
   for (const [filename, size] of [[ "blog-favicon-16.png", 16 ], [ "blog-favicon-32.png", 32 ], [ "blog-favicon-48.png", 48 ], [ "blog-apple-touch-icon.png", 180 ]]) {
     const image = readFileSync(join(root, "dist", "assets", "icons", filename));
     assert(articlesHtml.includes(filename) && image.readUInt32BE(16) === size && image.readUInt32BE(20) === size, `${filename} se publica y tiene las dimensiones declaradas.`);

@@ -22,24 +22,19 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/components/button.css">
-  <link rel="stylesheet" href="../css/components/card-motion.css">
   <link rel="stylesheet" href="../css/sections/product-refinements.css">
   <link rel="stylesheet" href="../css/sections/content-pages.css">
-  <link rel="stylesheet" href="../css/sections/articles-index.css">
 </head>
 <body class="content-page blog-page blog-index">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <header class="content-page__header blog-header articles-header">
-    <label class="articles-search" for="article-search">
-      <span class="sr-only">Buscar artículos</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
-      <input id="article-search" type="search" placeholder="Buscar artículos" autocomplete="off" data-article-search>
-    </label>
-    <a class="content-page__brand articles-header__brand" href="../" aria-label="WALED Innovations, inicio">
+  <header class="content-page__header blog-header">
+    <a class="content-page__brand" href="../" aria-label="WALED Innovations, inicio">
       <img src="../img/marca-waled-logo-horizontal.svg" alt="" width="463" height="140">
     </a>
-    <a class="content-page__back articles-header__home" href="../">Inicio</a>
+    <nav aria-label="Navegación de la biblioteca">
+      <a class="content-page__back" href="../">Inicio</a>
+
+    </nav>
   </header>
 
   <main class="content-page__main" id="contenido">
@@ -47,219 +42,210 @@
       <h1>Artículos y recursos</h1>
       <p class="content-page__lead">Guías prácticas sobre tecnología educativa, formación docente e innovación para centros educativos de Guatemala.</p>
     </header>
-    <nav class="articles-category" aria-label="Filtrar artículos por categoría">
-      <div class="articles-category__scroll">
-    <button class="articles-category__chip is-active" type="button" data-article-category="Todos" aria-pressed="true">Todos</button>
-    <button class="articles-category__chip" type="button" data-article-category="Estrategia educativa" aria-pressed="false">Estrategia educativa</button>
-    <button class="articles-category__chip" type="button" data-article-category="Desarrollo profesional" aria-pressed="false">Desarrollo profesional</button>
-    <button class="articles-category__chip" type="button" data-article-category="Herramientas prácticas" aria-pressed="false">Herramientas prácticas</button>
-    <button class="articles-category__chip" type="button" data-article-category="Uso responsable de IA" aria-pressed="false">Uso responsable de IA</button>
-    <button class="articles-category__chip" type="button" data-article-category="Plataformas educativas" aria-pressed="false">Plataformas educativas</button>
-    <button class="articles-category__chip" type="button" data-article-category="Creación de contenido" aria-pressed="false">Creación de contenido</button>
-    <button class="articles-category__chip" type="button" data-article-category="Evaluación educativa" aria-pressed="false">Evaluación educativa</button>
-    <button class="articles-category__chip" type="button" data-article-category="Presencia digital" aria-pressed="false">Presencia digital</button></div>
-    </nav>
-    <section class="article-grid" aria-label="Artículos publicados" data-articles-grid>
-
-    <article class="article-card card-motion" data-article-card data-category="Estrategia educativa" data-search="Innovación tecnológica en la educación: empezar por los docentes Conozca cómo integrar la tecnología en su colegio a partir de objetivos pedagógicos y de la preparación del equipo docente. Estrategia educativa">
-      <a class="article-card__link" href="innovacion-tecnologica-educacion/"
-        aria-label="Leer artículo: Innovación tecnológica en la educación">
-      <div class="article-card__image">
-        <img src="../img/blog-innovacion-educativa-card-480.webp"
-          srcset="../img/blog-innovacion-educativa-card-480.webp 480w, ../img/blog-innovacion-educativa-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Docente guía a estudiantes frente a una computadora en un aula" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Estrategia educativa</p>
-        <h2>Innovación tecnológica en la educación</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>10 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Desarrollo profesional" data-search="Capacitación docente digital: convertir herramientas en resultados Conozca cómo la capacitación digital docente ayuda a aprovechar las plataformas, mejorar las clases y fortalecer la gestión escolar. Desarrollo profesional">
-      <a class="article-card__link" href="capacitacion-docente-digital/"
-        aria-label="Leer artículo: Capacitación docente digital">
-      <div class="article-card__image">
-        <img src="../img/blog-formacion-docente-card-480.webp"
-          srcset="../img/blog-formacion-docente-card-480.webp 480w, ../img/blog-formacion-docente-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Docente trabaja con una computadora portátil frente a una pizarra" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Desarrollo profesional</p>
-        <h2>Capacitación docente digital</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>9 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Herramientas prácticas" data-search="Google Workspace para docentes: organizar clases y tareas Aprenda a usar Google Classroom, Google Drive y Google Forms para organizar clases, compartir recursos y recopilar evidencias. Herramientas prácticas">
-      <a class="article-card__link" href="google-workspace-para-docentes/"
-        aria-label="Leer artículo: Google Workspace para docentes">
-      <div class="article-card__image">
-        <img src="../img/blog-google-workspace-card-480.webp"
-          srcset="../img/blog-google-workspace-card-480.webp 480w, ../img/blog-google-workspace-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Persona que organiza sus notas junto a una computadora portátil" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Herramientas prácticas</p>
-        <h2>Google Workspace para docentes</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>9 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Herramientas prácticas" data-search="Microsoft Office en el trabajo docente: usos prácticos Explore usos prácticos de Microsoft Word, Microsoft Excel y Microsoft PowerPoint para planificar, registrar información y preparar clases. Herramientas prácticas">
-      <a class="article-card__link" href="microsoft-office-trabajo-docente/"
-        aria-label="Leer artículo: Microsoft Office en el trabajo docente">
-      <div class="article-card__image">
-        <img src="../img/blog-microsoft-office-card-480.webp"
-          srcset="../img/blog-microsoft-office-card-480.webp 480w, ../img/blog-microsoft-office-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Manos sobre el teclado de una computadora que muestra una hoja de cálculo" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Herramientas prácticas</p>
-        <h2>Microsoft Office en el trabajo docente</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>9 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Uso responsable de IA" data-search="Inteligencia artificial en educación: apoyo con criterio docente Conozca usos responsables de la IA para planificar clases, crear materiales y diseñar evaluaciones con criterio docente. Uso responsable de IA">
-      <a class="article-card__link" href="inteligencia-artificial-educacion-docentes/"
-        aria-label="Leer artículo: Inteligencia artificial en educación">
-      <div class="article-card__image">
-        <img src="../img/blog-ia-aplicada-card-480.webp"
-          srcset="../img/blog-ia-aplicada-card-480.webp 480w, ../img/blog-ia-aplicada-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Computadora portátil con un asistente de inteligencia artificial abierto para apoyar tareas docentes" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Uso responsable de IA</p>
-        <h2>Inteligencia artificial en educación</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>10 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Plataformas educativas" data-search="Aulas virtuales y Moodle: organizar el aprendizaje Conozca cómo usar Moodle para organizar contenidos, actividades y evaluaciones, y dar seguimiento al aprendizaje. Plataformas educativas">
-      <a class="article-card__link" href="aulas-virtuales-moodle-colegios/"
-        aria-label="Leer artículo: Aulas virtuales y Moodle">
-      <div class="article-card__image">
-        <img src="../img/blog-aula-virtual-card-480.webp"
-          srcset="../img/blog-aula-virtual-card-480.webp 480w, ../img/blog-aula-virtual-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Estudiantes reunidos frente a una computadora portátil durante una videollamada" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Plataformas educativas</p>
-        <h2>Aulas virtuales y Moodle</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>9 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Creación de contenido" data-search="Recursos multimedia educativos: materiales que explican mejor Aprenda a crear presentaciones, infografías y videos educativos claros y accesibles para sus estudiantes. Creación de contenido">
-      <a class="article-card__link" href="recursos-multimedia-educativos/"
-        aria-label="Leer artículo: Recursos multimedia educativos">
-      <div class="article-card__image">
-        <img src="../img/blog-recursos-multimedia-card-480.webp"
-          srcset="../img/blog-recursos-multimedia-card-480.webp 480w, ../img/blog-recursos-multimedia-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Pantalla con herramientas de edición para crear recursos multimedia educativos" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Creación de contenido</p>
-        <h2>Recursos multimedia educativos</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>9 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Evaluación educativa" data-search="Evaluación y datos educativos para tomar mejores decisiones Conozca cómo los formularios, las hojas de cálculo y los informes pueden apoyar la evaluación y el seguimiento académico. Evaluación educativa">
-      <a class="article-card__link" href="evaluacion-datos-educativos-herramientas-digitales/"
-        aria-label="Leer artículo: Evaluación y datos educativos">
-      <div class="article-card__image">
-        <img src="../img/blog-evaluacion-digital-card-480.webp"
-          srcset="../img/blog-evaluacion-digital-card-480.webp 480w, ../img/blog-evaluacion-digital-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Gráficos impresos y una calculadora sobre un escritorio" width="480" height="270" decoding="async" loading="lazy">
-      </div>
-      <div class="article-card__body">
-        <p class="article-card__category">Evaluación educativa</p>
-        <h2>Evaluación y datos educativos</h2>
-        <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>9 min de lectura</span>
-        </div>
-      </div>
-      </a>
-    </article>
-    <article class="article-card card-motion" data-article-card data-category="Presencia digital" data-search="La importancia de una página web en un colegio Descubra por qué una página web es clave para un colegio: genera confianza en las familias, centraliza la comunicación y facilita el proceso de admisión. Presencia digital">
+    <div class="article-grid">
+    <article class="article-card">
       <a class="article-card__link" href="importancia-pagina-web-colegio/"
         aria-label="Leer artículo: La importancia de una página web en un colegio">
       <div class="article-card__image">
         <img src="../img/blog-innovacion-educativa-card-480.webp"
           srcset="../img/blog-innovacion-educativa-card-480.webp 480w, ../img/blog-innovacion-educativa-card-960.webp 960w"
-          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
-          alt="Directora de colegio revisa el sitio web institucional en una computadora" width="480" height="270" decoding="async" loading="lazy">
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Directora de colegio revisa el sitio web institucional en una computadora" width="480" height="270" decoding="async" fetchpriority="high">
       </div>
       <div class="article-card__body">
-        <p class="article-card__category">Presencia digital</p>
         <h2>La importancia de una página web en un colegio</h2>
+        <p class="article-card__description">Descubra por qué una página web es clave para un colegio: genera confianza en las familias, centraliza la comunicación y facilita el proceso de admisión.</p>
         <div class="article-card__footer">
-          <span>WALED Innovations</span>
-          <span>6 min de lectura</span>
+          <div class="article-card__details">
+            <p class="article-card__category">Presencia digital</p>
+            <p class="article-card__meta">6 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
         </div>
       </div>
       </a>
     </article>
-    </section>
-    <p class="articles-empty" data-article-empty aria-live="polite" hidden>No se encontraron artículos</p>
+    <article class="article-card">
+      <a class="article-card__link" href="innovacion-tecnologica-educacion/"
+        aria-label="Leer artículo: Innovación tecnológica en la educación">
+      <div class="article-card__image">
+        <img src="../img/blog-innovacion-educativa-card-480.webp"
+          srcset="../img/blog-innovacion-educativa-card-480.webp 480w, ../img/blog-innovacion-educativa-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Docente guía a estudiantes frente a una computadora en un aula" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Innovación tecnológica en la educación</h2>
+        <p class="article-card__description">Conozca cómo integrar la tecnología en su colegio a partir de objetivos pedagógicos y de la preparación del equipo docente.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Estrategia educativa</p>
+            <p class="article-card__meta">10 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="capacitacion-docente-digital/"
+        aria-label="Leer artículo: Capacitación docente digital">
+      <div class="article-card__image">
+        <img src="../img/blog-formacion-docente-card-480.webp"
+          srcset="../img/blog-formacion-docente-card-480.webp 480w, ../img/blog-formacion-docente-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Docente trabaja con una computadora portátil frente a una pizarra" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Capacitación docente digital</h2>
+        <p class="article-card__description">Conozca cómo la capacitación digital docente ayuda a aprovechar las plataformas, mejorar las clases y fortalecer la gestión escolar.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Desarrollo profesional</p>
+            <p class="article-card__meta">9 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="google-workspace-para-docentes/"
+        aria-label="Leer artículo: Google Workspace para docentes">
+      <div class="article-card__image">
+        <img src="../img/blog-google-workspace-card-480.webp"
+          srcset="../img/blog-google-workspace-card-480.webp 480w, ../img/blog-google-workspace-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Persona que organiza sus notas junto a una computadora portátil" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Google Workspace para docentes</h2>
+        <p class="article-card__description">Aprenda a usar Google Classroom, Google Drive y Google Forms para organizar clases, compartir recursos y recopilar evidencias.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Herramientas prácticas</p>
+            <p class="article-card__meta">9 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="microsoft-office-trabajo-docente/"
+        aria-label="Leer artículo: Microsoft Office en el trabajo docente">
+      <div class="article-card__image">
+        <img src="../img/blog-microsoft-office-card-480.webp"
+          srcset="../img/blog-microsoft-office-card-480.webp 480w, ../img/blog-microsoft-office-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Manos sobre el teclado de una computadora que muestra una hoja de cálculo" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Microsoft Office en el trabajo docente</h2>
+        <p class="article-card__description">Explore usos prácticos de Microsoft Word, Microsoft Excel y Microsoft PowerPoint para planificar, registrar información y preparar clases.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Herramientas prácticas</p>
+            <p class="article-card__meta">9 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="inteligencia-artificial-educacion-docentes/"
+        aria-label="Leer artículo: Inteligencia artificial en educación">
+      <div class="article-card__image">
+        <img src="../img/blog-ia-aplicada-card-480.webp"
+          srcset="../img/blog-ia-aplicada-card-480.webp 480w, ../img/blog-ia-aplicada-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Computadora portátil con un asistente de inteligencia artificial abierto para apoyar tareas docentes" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Inteligencia artificial en educación</h2>
+        <p class="article-card__description">Conozca usos responsables de la IA para planificar clases, crear materiales y diseñar evaluaciones con criterio docente.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Uso responsable de IA</p>
+            <p class="article-card__meta">10 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="aulas-virtuales-moodle-colegios/"
+        aria-label="Leer artículo: Aulas virtuales y Moodle">
+      <div class="article-card__image">
+        <img src="../img/blog-aula-virtual-card-480.webp"
+          srcset="../img/blog-aula-virtual-card-480.webp 480w, ../img/blog-aula-virtual-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Estudiantes reunidos frente a una computadora portátil durante una videollamada" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Aulas virtuales y Moodle</h2>
+        <p class="article-card__description">Conozca cómo usar Moodle para organizar contenidos, actividades y evaluaciones, y dar seguimiento al aprendizaje.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Plataformas educativas</p>
+            <p class="article-card__meta">9 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="recursos-multimedia-educativos/"
+        aria-label="Leer artículo: Recursos multimedia educativos">
+      <div class="article-card__image">
+        <img src="../img/blog-recursos-multimedia-card-480.webp"
+          srcset="../img/blog-recursos-multimedia-card-480.webp 480w, ../img/blog-recursos-multimedia-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Pantalla con herramientas de edición para crear recursos multimedia educativos" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Recursos multimedia educativos</h2>
+        <p class="article-card__description">Aprenda a crear presentaciones, infografías y videos educativos claros y accesibles para sus estudiantes.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Creación de contenido</p>
+            <p class="article-card__meta">9 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article>
+    <article class="article-card">
+      <a class="article-card__link" href="evaluacion-datos-educativos-herramientas-digitales/"
+        aria-label="Leer artículo: Evaluación y datos educativos">
+      <div class="article-card__image">
+        <img src="../img/blog-evaluacion-digital-card-480.webp"
+          srcset="../img/blog-evaluacion-digital-card-480.webp 480w, ../img/blog-evaluacion-digital-card-960.webp 960w"
+          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
+          alt="Gráficos impresos y una calculadora sobre un escritorio" width="480" height="270" decoding="async" loading="lazy">
+      </div>
+      <div class="article-card__body">
+        <h2>Evaluación y datos educativos</h2>
+        <p class="article-card__description">Conozca cómo los formularios, las hojas de cálculo y los informes pueden apoyar la evaluación y el seguimiento académico.</p>
+        <div class="article-card__footer">
+          <div class="article-card__details">
+            <p class="article-card__category">Evaluación educativa</p>
+            <p class="article-card__meta">9 min de lectura</p>
+          </div>
+          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+        </div>
+      </div>
+      </a>
+    </article></div>
   </main>
-
-  <footer class="content-page__footer articles-footer">
-    <a class="articles-footer__brand" href="../" aria-label="WALED Innovations, inicio">
-      <img src="../img/marca-waled-logo-horizontal.svg" alt="" width="463" height="140">
-    </a>
-    <nav class="articles-footer__social" aria-label="Redes sociales">
-      <a href="https://www.facebook.com/profile.php?id=61596493307760" target="_blank" rel="noopener noreferrer" aria-label="Facebook de WALED Innovations">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4h-3v-3.5h3V9.5c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.2h3.3l-.5 3.5h-2.8V24c5.8-.9 10.2-5.9 10.2-11.9Z"></path></svg>
-      </a>
-      <a href="https://www.instagram.com/waled.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de WALED Innovations">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path><circle cx="17.4" cy="6.7" r="1.2"></circle></svg>
-      </a>
-      <a href="https://www.tiktok.com/@waled_innovations?lang=es" target="_blank" rel="noopener noreferrer" aria-label="TikTok de WALED Innovations">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 8.1a7 7 0 0 1-4.1-1.4v8.1a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.2.1v3.2a2.7 2.7 0 1 0 1.5 2.5V2.5h3.2a6.8 6.8 0 0 0 4 4.5Z"></path></svg>
-      </a>
-    </nav>
-    <nav class="articles-footer__links" aria-label="Enlaces del sitio">
-      <a href="../">Inicio</a>
-      <a href="../articulos/" aria-current="page">Artículos</a>
-      <a href="../legal/">Información legal</a>
-    </nav>
+  <footer class="content-page__footer blog-footer">
     <p>© 2026 WALED Innovations</p>
+    <a href="../legal/">Información legal</a>
   </footer>
-  <script src="../js/card-motion.js" defer></script>
-  <script src="../js/articles.js" defer></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>
