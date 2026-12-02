@@ -101,9 +101,12 @@ assert(
   "Otros productos aparece como una tercera opción del selector después de los planes."
 );
 assert(
-  (digitalProductsSection.match(/<article class="digital-product-card"/g) || []).length === 2
+  (digitalProductsSection.match(/<article class="digital-product-card card-motion"/g) || []).length === 2
     && digitalProductsSection.includes("Páginas web a la medida")
-    && digitalProductsSection.includes("Plataformas virtuales de aprendizaje")
+    && digitalProductsSection.includes("Plataformas virtuales (Moodle)")
+    && digitalProductsSection.includes("atraer nuevas familias")
+    && digitalProductsSection.includes("control de notas, asistencia, tareas y evaluaciones")
+    && (digitalProductsSection.match(/class="digital-product-card card-motion"/g) || []).length === 2
     && digitalProductsSection.includes('data-whatsapp-message="schoolWebsite"')
     && digitalProductsSection.includes('data-whatsapp-message="moodlePlatform"'),
   "La sección contiene únicamente los dos productos comerciales solicitados y sus claves de contacto."
@@ -113,6 +116,12 @@ assert(
     && digitalProductsSection.includes('src="img/virtual-learning.jpg"')
     && (digitalProductsSection.match(/<img /g) || []).length === 2,
   "Las dos tarjetas cargan imágenes fotográficas locales de servicios educativos."
+);
+assert(
+  digitalProductsSection.includes("card-motion")
+    && readFileSync(join(root, "js/plans.js"), "utf8").includes("IntersectionObserver")
+    && readFileSync(join(root, "css/sections/plans.css"), "utf8").includes("prefers-reduced-motion: reduce"),
+  "Planes y otros productos comparten animación escalonada con IntersectionObserver y movimiento reducido."
 );
 assert(
   !/Q\s?\d|\$\s?\d|usuarios|almacenamiento|módulos|características técnicas/i.test(digitalProductsSection),
@@ -171,7 +180,7 @@ assert(institutionalPlans[1].featured === true && !institutionalPlans[2].feature
 assert(individualPlans[2].featured === true && individualPlans[2].badge === "Más conveniente", "Plan Integral individual usa el destaque discreto solicitado.");
 assert(sourceHtml.indexOf(">Institucionales</button>") < sourceHtml.indexOf(">Individuales</button>"), "El selector presenta Institucionales antes de Individuales.");
 assert(sourceHtml.includes('aria-selected="true"') && sourceHtml.includes('data-plan-panel="institutional"') && sourceHtml.includes('data-plan-panel="individual" hidden'), "Institucionales es la categoría inicial y ambos paneles existen.");
-assert((productionHtml.match(/class="plan-card(?: plan-card--featured)?"/g) || []).length === 6, "Producción prerenderiza los seis planes de ambas categorías.");
+assert((productionHtml.match(/class="plan-card(?: plan-card--featured)? card-motion"/g) || []).length === 6, "Producción prerenderiza los seis planes de ambas categorías.");
 assert(productionHtml.includes("Q1,500") && productionHtml.includes("Q2,600") && productionHtml.includes("Q3,900"), "Producción prerenderiza los tres precios institucionales.");
 assert(productionHtml.includes("Q175") && productionHtml.includes("Q275") && productionHtml.includes("Q375"), "Producción prerenderiza los tres precios individuales.");
 assert(config.whatsappMessages.plan.includes("{plan}") && individualPlans.every((plan) => plan.contactLabel.includes("Individual")), "Los mensajes de contacto identifican los planes individuales.");

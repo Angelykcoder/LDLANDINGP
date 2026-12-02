@@ -2,6 +2,7 @@
   "use strict";
 
   window.LD = window.LD || {};
+  var gridObservers = new WeakMap();
 
   function makeTextElement(tag, className, text) {
     var element = document.createElement(tag);
@@ -12,7 +13,7 @@
 
   function makePlanCard(plan, category) {
     var card = document.createElement("article");
-    card.className = plan.featured ? "plan-card plan-card--featured" : "plan-card";
+    card.className = plan.featured ? "plan-card plan-card--featured card-motion" : "plan-card card-motion";
 
     if (plan.featured) {
       card.appendChild(makeTextElement("p", "plan-card__badge", plan.badge || "Plan destacado"));
@@ -44,6 +45,28 @@
     card.appendChild(action);
 
     return card;
+  }
+
+  function animateGrid(grid) {
+    if (!grid) return;
+    grid.classList.remove("card-motion-grid--entering");
+    if (typeof window.IntersectionObserver !== "function") {
+      grid.classList.add("card-motion-grid--entering");
+      return;
+    }
+    var observer = gridObservers.get(grid);
+    if (!observer) {
+      observer = new window.IntersectionObserver(function (entries, instance) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("card-motion-grid--entering");
+          instance.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      gridObservers.set(grid, observer);
+    }
+    observer.unobserve(grid);
+    observer.observe(grid);
   }
 
   function updateTabs(categoryKey) {
@@ -89,9 +112,7 @@
       if (productsStatus) productsStatus.textContent = "Mostrando otros productos y soluciones digitales.";
       updateTabs(categoryKey);
       if (animate) {
-        productsGrid.classList.remove("digital-products__grid--entering");
-        void productsGrid.offsetWidth;
-        productsGrid.classList.add("digital-products__grid--entering");
+        animateGrid(productsGrid);
       }
       if (typeof window.LD.applyWhatsAppLinks === "function") window.LD.applyWhatsAppLinks();
       return;
@@ -110,9 +131,7 @@
     updateTabs(categoryKey);
 
     if (animate) {
-      container.classList.remove("plans__grid--entering");
-      void container.offsetWidth;
-      container.classList.add("plans__grid--entering");
+      animateGrid(container);
     }
 
     if (typeof window.LD.applyWhatsAppLinks === "function") {

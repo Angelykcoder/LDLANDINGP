@@ -243,6 +243,7 @@ try {
     digitalTab.click();
     const digitalPanel = document.querySelector('[data-plan-panel="digital-products"]');
     const digitalCards = digitalSection ? [...digitalSection.querySelectorAll(".digital-product-card")] : [];
+    digitalSection?.scrollIntoView({ block: "center" });
     await Promise.all(digitalCards.map((card) => {
       const image = card.querySelector("img");
       image.loading = "eager";
@@ -272,7 +273,7 @@ try {
         messagesAvailable: digitalLinks.every((link) => link && Boolean(window.LD.config.whatsappMessages[link.getAttribute("data-whatsapp-message")])),
         noPricesOrFeatures: digitalCards.every((card) => !card.querySelector(".plan-card__price, .plan-card__features") && !/Q\s?\d|\$\s?\d|usuarios|almacenamiento|módulos/i.test(card.textContent)),
         whatsappFallback: digitalLinks.every((link) => link?.href === window.LD.config.whatsappWebUrl && link.target === "_blank"),
-        revealAnimations: digitalCards.every((card) => getComputedStyle(card).animationName.includes("digital-product-enter") || matchMedia("(prefers-reduced-motion: reduce)").matches),
+        revealAnimations: digitalCards.every((card) => getComputedStyle(card).animationName.includes("plan-card-enter") || matchMedia("(prefers-reduced-motion: reduce)").matches),
         commercialNumberConfigured: Boolean(window.LD.config.whatsappNumber)
       },
       faqCorrected: document.body.textContent.includes("Un certificado privado de capacitación emitido por WALED INNOVATION S.A. al cumplir los requisitos de aprobación."),

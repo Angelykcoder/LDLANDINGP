@@ -94,7 +94,12 @@
   border-radius: var(--radius-card);
   background: #ffffff;
   box-shadow: 0 1rem 2.5rem rgb(16 59 105 / 9%);
-  transition: border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
+}
+
+.card-motion {
+  transition: border-color var(--card-motion-duration) var(--card-motion-easing),
+    box-shadow var(--card-motion-duration) var(--card-motion-easing),
+    transform var(--card-motion-duration) var(--card-motion-easing);
 }
 
 .plan-card--featured {
@@ -180,16 +185,16 @@
   white-space: normal;
 }
 
-.plans__grid--entering .plan-card {
-  animation: plan-card-enter 360ms ease-out backwards;
+.card-motion-grid--entering .card-motion {
+  animation: plan-card-enter var(--card-motion-entry-duration) var(--card-motion-easing) backwards;
 }
 
-.plans__grid--entering .plan-card:nth-child(2) {
-  animation-delay: 55ms;
+.card-motion-grid--entering .card-motion:nth-child(2) {
+  animation-delay: var(--card-motion-stagger);
 }
 
-.plans__grid--entering .plan-card:nth-child(3) {
-  animation-delay: 110ms;
+.card-motion-grid--entering .card-motion:nth-child(3) {
+  animation-delay: calc(var(--card-motion-stagger) * 2);
 }
 
 @keyframes plan-card-enter {
@@ -204,11 +209,17 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .plan-card:hover {
+  .card-motion:hover {
     border-color: #91b9e3;
     box-shadow: 0 1.25rem 3rem rgb(18 75 134 / 14%);
     transform: translateY(-0.25rem);
   }
+}
+
+.card-motion:focus-within {
+  border-color: #91b9e3;
+  box-shadow: 0 1.25rem 3rem rgb(18 75 134 / 14%);
+  transform: translateY(-0.25rem);
 }
 
 @media (min-width: 64.01rem) {
@@ -264,17 +275,19 @@
 
 @media (prefers-reduced-motion: reduce) {
   .plans__switch-button,
-  .plan-card {
+  .card-motion {
     transition: none;
   }
 
-  .plans__grid--entering .plan-card {
+  .card-motion-grid--entering .card-motion {
     animation: none;
   }
 
-  .plan-card:hover,
+  .card-motion:focus-within,
+  .card-motion:hover,
   .plan-card--featured,
-  .plan-card--featured:hover {
+  .plan-card--featured:hover,
+  .plan-card--featured:focus-within {
     transform: none;
   }
 }

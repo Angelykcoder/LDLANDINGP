@@ -148,6 +148,10 @@
 
   --radius-control: 0.875rem;
   --radius-card: 1rem;
+  --card-motion-duration: 180ms;
+  --card-motion-easing: ease-out;
+  --card-motion-entry-duration: 360ms;
+  --card-motion-stagger: 55ms;
   --radius-pill: 999px;
   --border-width-thin: 1px;
   --motion-fast: 160ms;

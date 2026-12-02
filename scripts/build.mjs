@@ -52,7 +52,7 @@ const categories = sandbox.window.LD.config.planCategories;
 const renderPlanMarkup = (category) => category.plans.map((plan) => {
   const badge = plan.featured ? `<p class="plan-card__badge">${escapeText(plan.badge || "Plan destacado")}</p>` : "";
   const features = plan.features.map((feature) => `<li><span class="plan-card__check" aria-hidden="true">✓</span>${escapeText(feature)}</li>`).join("");
-  const className = plan.featured ? "plan-card plan-card--featured" : "plan-card";
+  const className = plan.featured ? "plan-card plan-card--featured card-motion" : "plan-card card-motion";
   return `<article class="${className}">${badge}<p class="plan-card__audience">${escapeText(category.audience)}</p><h3>${escapeText(plan.name)}</h3><p class="plan-card__price">${escapeText(plan.price)}</p><ul class="plan-card__features">${features}</ul><a class="button plan-card__action" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Solicitar información sobre ${escapeText(plan.contactLabel)}. Abre en una pestaña nueva." data-whatsapp data-whatsapp-plan="${escapeText(plan.contactLabel)}">Solicitar información</a></article>`;
 }).join("");
 
