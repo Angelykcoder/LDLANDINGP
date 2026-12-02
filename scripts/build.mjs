@@ -204,7 +204,7 @@ const renderArticle = (article) => {
   const imageUrl = `${siteUrl}/img/${image}`;
   const organization = { "@type": "Organization", name: blogBrand, url: `${siteUrl}/` };
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "BlogPosting", "@id": `${articleUrl}#article`, headline: title, description,
+    { "@type": article.schemaType || "BlogPosting", "@id": `${articleUrl}#article`, headline: title, description,
       image: { "@type": "ImageObject", url: imageUrl, width: imageWidth, height: imageHeight },
       datePublished: publicationDate, dateModified: publicationDate, inLanguage: "es-GT", author: organization,
       publisher: { ...organization, logo: { "@type": "ImageObject", url: `${siteUrl}/${blogLogo}` } },
@@ -231,14 +231,18 @@ const renderArticle = (article) => {
     ${absolute}`;
   const paragraphs = (items) => items.map((paragraph) => `<p>${paragraph}</p>`).join("\n");
   const sections = [...article.sections, ...(article.extraSections || []), article.closing].filter(Boolean)
-    .map(({ heading, paragraphs: items, steps, video, highlight }) => `
+    .map(({ heading, paragraphs: items, steps, bullets, video, highlight }) => `
     <section${highlight ? ' class="article__highlight"' : ""}>
       <h2>${escapeText(heading)}</h2>
       ${steps ? `<ol>${steps.map((step) => `<li>${step}</li>`).join("")}</ol>` : ""}
-      ${paragraphs(items)}
+      ${bullets ? `<ul>${bullets.map((item) => `<li><strong>${escapeText(item.heading)}:</strong> ${item.text}</li>`).join("")}</ul>` : ""}
+      ${paragraphs(items || [])}
       ${video ? renderArticleVideo(video) : ""}
     </section>`).join("");
-  const sources = article.sources.map(([name, url]) => `<li><a href="${escapeText(url)}">${escapeText(name)}</a></li>`).join("");
+  const sources = (article.sources || []).map(([name, url]) => `<li><a href="${escapeText(url)}">${escapeText(name)}</a></li>`).join("");
+  const sourcesSection = sources
+    ? `<section class="article__sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes consultadas</h2><ul>${sources}</ul></section>`
+    : "";
   return blogPage({ prefix: "../../", title: seoTitle, description, type: "article", metadata, bodyClass: "article-page", body: `
   <main id="contenido">
     <nav class="breadcrumbs" aria-label="Ruta de navegación">
@@ -257,7 +261,7 @@ const renderArticle = (article) => {
       <div class="article__body">
         ${paragraphs(article.intro)}
         ${sections}
-        <section class="article__sources" aria-labelledby="fuentes"><h2 id="fuentes">Fuentes consultadas</h2><ul>${sources}</ul></section>
+        ${sourcesSection}
         <section class="article-cta">
           <h2>Capacitación digital para docentes</h2>
           <p>Conozca las opciones de ${blogBrand} para equipos de colegios y docentes individuales.</p>

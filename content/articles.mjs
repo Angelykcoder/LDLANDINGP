@@ -28,7 +28,7 @@ export const articles = [
         "Antes de adoptar una solución, el colegio puede responder cuatro preguntas sencillas: qué problema resuelve, quién puede usarla en condiciones reales, qué capacidades necesita el equipo y cómo se comprobará si mejora la experiencia. Si una respuesta depende de supuestos que no se han probado, conviene iniciar con un piloto pequeño."
       ]},
       { heading: "Cinco áreas donde la tecnología puede aportar", paragraphs: [
-        "En planificación, permite reutilizar plantillas y organizar secuencias. En materiales didácticos, ayuda a combinar texto, imagen, audio o video con un propósito definido. En colaboración, facilita que varias personas revisen un producto sin crear múltiples versiones. En evaluación, ordena respuestas y hace visibles patrones. En continuidad, mantiene instrucciones y recursos disponibles fuera del horario de clase.",
+        "En planificación, permite reutilizar plantillas y organizar secuencias. En materiales didácticos, ayuda a combinar texto, imagen, audio o video con un propósito definido. En colaboración, facilita que varias personas revisen un producto sin crear múltiples versiones. En evaluación, ordena respuestas y hace visibles patrones. En continuidad, mantiene instrucciones y recursos disponibles fuera del horario de clase. Para colegios que preparan su presencia institucional, consulte <a href=\"../importancia-pagina-web-colegio/\">la importancia de una página web en un colegio</a>.",
         "Cada área tiene rutas prácticas dentro de esta biblioteca: <a href=\"../microsoft-office-trabajo-docente/\">Office para el trabajo docente</a>, <a href=\"../google-workspace-para-docentes/\">Google Workspace para organizar clases</a>, <a href=\"../recursos-multimedia-educativos/\">recursos multimedia claros</a> y <a href=\"../evaluacion-datos-educativos-herramientas-digitales/\">evaluación con datos educativos</a>."
       ]},
       { heading: "El docente conserva el papel central", paragraphs: [
@@ -555,5 +555,85 @@ export const articles = [
       ["Microsoft Support, ayuda y formación de Microsoft Excel", "https://support.microsoft.com/es-es/excel/"],
       ["UNESCO, Informe GEM: Tecnología en la educación", "https://gem-report-2023.unesco.org/es/tecnologia-en-la-educacion/"]
     ]
+  },
+  {
+    slug: "importancia-pagina-web-colegio",
+    title: "La importancia de una página web en un colegio",
+    shortTitle: "La importancia de una página web en un colegio",
+    seoTitle: "Importancia de una página web en un colegio | WALED Innovations",
+    description: "Descubra por qué una página web es clave para un colegio: genera confianza en las familias, centraliza la comunicación y facilita el proceso de admisión.",
+    keyword: "importancia de una página web en un colegio",
+    category: "Presencia digital",
+    readingTime: "6 min de lectura",
+    // TODO: sustituir la portada provisional por blog-importancia-pagina-web-colegio.webp cuando esté disponible.
+    image: "blog-innovacion-educativa.webp",
+    imageWidth: 1200,
+    imageHeight: 675,
+    imageAlt: "Directora de colegio revisa el sitio web institucional en una computadora",
+    schemaType: "Article",
+    intro: [
+      "Para muchas familias, la primera visita a un colegio no ocurre en la puerta de entrada, sino en una pantalla. Cuando buscan opciones para sus hijos, escriben el nombre del colegio en Google, revisan sus redes sociales y buscan un lugar donde confirmar lo que escucharon de otros padres. Lo que encuentran, o lo que no encuentran, influye en su decisión mucho antes de que alguien del colegio pueda saludarlas.",
+      "Por eso una página web ya no es un adorno ni un lujo reservado para instituciones grandes. Es la sede digital del colegio: el espacio que usted controla, que está disponible a cualquier hora y que cuenta, con sus propias palabras, quién es la institución y qué ofrece. En este artículo repasamos por qué es tan importante, qué debe incluir y cómo empezar sin complicaciones."
+    ],
+    sections: [
+      { heading: "La primera impresión ocurre en línea", paragraphs: [
+        "Una familia que se está mudando, que busca un cambio de colegio o que simplemente compara opciones suele empezar con una búsqueda en internet. Si el colegio aparece con una página clara, actualizada y fácil de recorrer en el celular, la familia puede conocer su <a href=\"../innovacion-tecnologica-educacion/\">propuesta educativa</a>, sus instalaciones y sus datos de contacto en pocos minutos.",
+        "Si, por el contrario, no hay página web, o la información está desactualizada, la familia llega a una conclusión rápida: no encontró lo que necesitaba y seguirá con la siguiente opción. La página web trabaja entonces como una recepción siempre abierta, que atiende a las personas interesadas incluso fuera del horario de oficina."
+      ]},
+      { heading: "Transmite confianza y formalidad", paragraphs: [
+        "Los padres de familia confían a un colegio algo muy valioso: la formación de sus hijos. Antes de dar ese paso, buscan señales de seriedad. Una página web bien cuidada comunica orden, transparencia y compromiso con la calidad: muestra la identidad del colegio, su equipo, su modelo educativo y sus logros.",
+        "Un sitio con dirección web propia y correos institucionales refuerza esa percepción. También ayuda a distinguir al colegio de perfiles informales que pueden generar dudas sobre su autenticidad. En otras palabras, la web es una forma de formalizar la presencia del colegio en el mundo digital."
+      ]},
+      { heading: "Un solo lugar para la comunicación oficial", paragraphs: [
+        "Muchos colegios comunican avisos por grupos de mensajería, redes sociales, circulares impresas y correos distintos. El resultado suele ser información dispersa: las familias no saben dónde buscar el calendario escolar, la lista de útiles o el aviso de último momento.",
+        "La página web puede convertirse en el punto de referencia. Allí pueden vivir de forma ordenada los comunicados, los calendarios, los horarios, los formularios y los documentos importantes. Las redes sociales siguen siendo útiles para difundir, pero no deberían ser el único archivo del colegio: sus publicaciones se pierden con el tiempo y dependen de reglas que el colegio no controla. La web, en cambio, es propiedad de la institución."
+      ]},
+      { heading: "Apoya el proceso de admisión e inscripción", paragraphs: [
+        "Cada año, los colegios responden las mismas preguntas: qué niveles ofrecen, cuáles son los requisitos, cuándo abren las inscripciones, cuánto cuesta la matrícula o cómo agendar una visita. Una sección de admisiones completa responde gran parte de esas dudas de forma automática y deja al personal más tiempo para atender casos que realmente requieren una conversación.",
+        "Además, un formulario de contacto o de solicitud de información permite recoger los datos de las familias interesadas y darles seguimiento. Así, el colegio no depende solo de que alguien llame o visite las instalaciones: también puede acompañar a quienes ya mostraron interés."
+      ]},
+      { heading: "Hace visible al colegio en Google", paragraphs: [
+        "Cuando una familia busca “colegio en mi zona” o el nombre de una institución, los resultados dependen en gran parte de la información publicada en internet. Una página web con textos claros, datos de ubicación y contenido útil ayuda a que el colegio aparezca y a que la información mostrada sea la correcta.",
+        "Publicar artículos, noticias escolares, actividades y logros también aporta valor: demuestra que la institución está activa y da a las familias más motivos para conocerla. No se trata de promesas de resultados inmediatos, sino de construir una presencia sólida y constante."
+      ]},
+      { heading: "Se integra con las herramientas educativas", paragraphs: [
+        "La página web no tiene por qué ser una isla. Puede conectar con las herramientas que el colegio ya utiliza o quiere adoptar. Por ejemplo, un acceso visible al aula virtual en <a href=\"../aulas-virtuales-moodle-colegios/\">Moodle</a> permite que estudiantes y familias ingresen a las tareas, evaluaciones y calificaciones desde un solo lugar. También puede enlazar recursos de <a href=\"../google-workspace-para-docentes/\">Google Workspace</a>, como formularios para encuestas o carpetas compartidas con materiales para las familias.",
+        "Esta integración agiliza procesos y facilita el seguimiento de notas, asistencia y actividades. A la vez, proyecta una imagen moderna y alineada con las exigencias de la educación del siglo XXI."
+      ]},
+      { heading: "Qué debe incluir la página web de un colegio", paragraphs: [
+        "No hace falta empezar con cientos de páginas. Un sitio útil y bien organizado puede comenzar con estos elementos esenciales:"
+      ], bullets: [
+        { heading: "Inicio claro", text: "mensaje principal, niveles educativos y llamadas a la acción visibles." },
+        { heading: "Quiénes somos", text: "historia, misión, visión, valores y propuesta educativa." },
+        { heading: "Niveles y programas", text: "información por nivel, jornadas y actividades complementarias." },
+        { heading: "Admisiones", text: "requisitos, fechas, proceso de inscripción y formulario de contacto." },
+        { heading: "Comunicados y calendario", text: "avisos oficiales y fechas importantes siempre actualizadas." },
+        { heading: "Acceso a plataformas", text: "enlace directo al aula virtual y a otros servicios en línea." },
+        { heading: "Contacto y ubicación", text: "teléfonos, correo, dirección y mapa." },
+        { heading: "Galería y noticias", text: "fotografías y novedades que muestren la vida escolar." },
+        { heading: "Información legal", text: "aviso de privacidad y términos de uso." }
+      ]},
+      { heading: "Errores comunes que conviene evitar", bullets: [
+        { heading: "Información desactualizada", text: "horarios, fechas o contactos que ya no son correctos restan credibilidad." },
+        { heading: "Diseño que no funciona en celular", text: "la mayoría de las familias consulta desde su teléfono." },
+        { heading: "Demasiado texto y poca claridad", text: "la información importante debe encontrarse en pocos clics." },
+        { heading: "Fotografías de baja calidad o sin permiso", text: "cuide la imagen y respete la privacidad de los menores." },
+        { heading: "Sin responsables", text: "una web necesita alguien que la mantenga y actualice con regularidad." },
+        { heading: "Copiar plantillas genéricas", text: "un sitio sin la identidad del colegio no logra diferenciarlo." }
+      ]},
+      { heading: "Cómo empezar", steps: [
+        "Defina el objetivo: atraer nuevas familias, mejorar la comunicación, centralizar servicios o todo lo anterior.",
+        "Reúna el contenido: textos, fotografías, logotipo, documentos y datos de contacto.",
+        "Organice la estructura: decida qué secciones necesita y en qué orden aparecerán.",
+        "Elija un diseño a la medida: que refleje los colores, el estilo y los valores de la institución.",
+        "Asigne un responsable: persona o equipo encargado de revisar y actualizar la información.",
+        "Mida y mejore: observe qué secciones visitan más las familias y ajuste el contenido."
+      ]}
+    ],
+    closing: { heading: "Conclusión", paragraphs: [
+      "Una página web es hoy una de las herramientas más valiosas de un colegio: genera confianza, ordena la comunicación, facilita las admisiones y abre la puerta a la transformación digital de los procesos académicos. Más que un gasto, es una inversión en la imagen y en la organización de la institución.",
+      "En WALED Innovations acompañamos a colegios de Guatemala en el diseño de <a href=\"../../#soluciones-digitales\">páginas web a la medida</a> y en la implementación de plataformas educativas como Moodle. Si desea conocer cómo podría ser el sitio de su colegio, <a href=\"../../#contacto\">escríbanos</a> y conversemos sobre sus objetivos."
+    ]},
+    sources: []
   }
 ];
