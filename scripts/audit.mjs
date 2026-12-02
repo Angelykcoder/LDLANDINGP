@@ -84,7 +84,14 @@ assert(sourceHtml.includes('lang="es"'), "El idioma del documento es español.")
 assert(sourceHtml.includes('href="#contenido"'), "Existe enlace para saltar al contenido.");
 assert(config.moodleUrl === "" && configCode.includes("TODO: Configurar aquí la URL definitiva"), "Moodle continúa sin URL inventada y conserva su TODO.");
 assert(config.whatsappNumber === "", "No se inventó un número de WhatsApp.");
-assert(sourceHtml.includes("data-video-embed") && !sourceHtml.includes('<iframe src="https://www.youtube'), "YouTube no se solicita antes del consentimiento.");
+assert(
+  sourceHtml.includes('src="https://www.youtube-nocookie.com/embed/Bn04VnK-qAE?rel=0&amp;modestbranding=1"')
+    && sourceHtml.includes('title="Presentación de WALED Innovations sobre capacitación digital"')
+    && sourceHtml.includes('loading="lazy"')
+    && sourceHtml.includes('allowfullscreen')
+    && !sourceHtml.includes("Reproducir presentación"),
+  "La presentación muestra el iframe de YouTube directo y diferido sin botón de consentimiento."
+);
 const digitalProductsSection = sourceHtml.match(/<section class="digital-products\b[\s\S]*?<\/section>/)?.[0] || "";
 assert(
   sourceHtml.indexOf('id="planes"') < sourceHtml.indexOf('id="soluciones-digitales"')

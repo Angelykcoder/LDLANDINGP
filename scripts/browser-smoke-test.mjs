@@ -185,8 +185,17 @@ try {
 
   await client.send("Page.navigate", { url: `${baseUrl}/` });
   await delay(400);
+  const presentationFrame = await evaluate(client, `(() => {
+    const frame = document.querySelector(".approach-visual iframe");
+    return {
+      present: Boolean(frame),
+      src: frame?.getAttribute("src"),
+      loading: frame?.loading,
+      title: frame?.title,
+      allow: frame?.allow
+    };
+  })()`);
   const privacyBeforeConsent = await evaluate(client, `({
-    youtubeFramePresent: Boolean(document.querySelector("iframe[src*='youtube']")),
     externalRequests: performance.getEntriesByType("resource").map((entry) => entry.name).filter((url) => !url.startsWith(location.origin)),
     localStorageItems: localStorage.length,
     sessionStorageItems: sessionStorage.length,
@@ -388,7 +397,11 @@ try {
     legal.documentCount !== 6
     || !legal.internalNotesHidden
     || legal.scrollWidth > legal.viewport
-    || privacyBeforeConsent.youtubeFramePresent
+    || !presentationFrame.present
+    || presentationFrame.src !== "https://www.youtube-nocookie.com/embed/Bn04VnK-qAE?rel=0&modestbranding=1"
+    || presentationFrame.loading !== "lazy"
+    || !presentationFrame.title.includes("WALED Innovations")
+    || !presentationFrame.allow.includes("clipboard-write")
     || privacyBeforeConsent.externalRequests.length
     || privacyBeforeConsent.localStorageItems
     || privacyBeforeConsent.sessionStorageItems
