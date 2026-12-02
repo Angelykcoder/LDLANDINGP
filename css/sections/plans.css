@@ -96,12 +96,6 @@
   box-shadow: 0 1rem 2.5rem rgb(16 59 105 / 9%);
 }
 
-.card-motion {
-  transition: border-color var(--card-motion-duration) var(--card-motion-easing),
-    box-shadow var(--card-motion-duration) var(--card-motion-easing),
-    transform var(--card-motion-duration) var(--card-motion-easing);
-}
-
 .plan-card--featured {
   z-index: 1;
   border: 2px solid var(--color-blue);
@@ -185,43 +179,6 @@
   white-space: normal;
 }
 
-.card-motion-grid--entering .card-motion {
-  animation: plan-card-enter var(--card-motion-entry-duration) var(--card-motion-easing) backwards;
-}
-
-.card-motion-grid--entering .card-motion:nth-child(2) {
-  animation-delay: var(--card-motion-stagger);
-}
-
-.card-motion-grid--entering .card-motion:nth-child(3) {
-  animation-delay: calc(var(--card-motion-stagger) * 2);
-}
-
-@keyframes plan-card-enter {
-  from {
-    transform: translateY(0.65rem);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card-motion:hover {
-    border-color: #91b9e3;
-    box-shadow: 0 1.25rem 3rem rgb(18 75 134 / 14%);
-    transform: translateY(-0.25rem);
-  }
-}
-
-.card-motion:focus-within {
-  border-color: #91b9e3;
-  box-shadow: 0 1.25rem 3rem rgb(18 75 134 / 14%);
-  transform: translateY(-0.25rem);
-}
-
 @media (min-width: 64.01rem) {
   .plan-card--featured {
     transform: translateY(-0.4rem) scale(1.018);
@@ -277,10 +234,6 @@
   .plans__switch-button,
   .card-motion {
     transition: none;
-  }
-
-  .card-motion-grid--entering .card-motion {
-    animation: none;
   }
 
   .card-motion:focus-within,

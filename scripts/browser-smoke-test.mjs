@@ -307,8 +307,9 @@ try {
 
 
   const blogPages = [];
-  mkdirSync(new URL("../evidence/", import.meta.url), { recursive: true });
-  for (const [width, height, name] of [[1440, 900, "blog-desktop.png"], [390, 844, "blog-mobile.png"]]) {
+  const archiveViewports = [];
+  mkdirSync(new URL("../tmp/browser-smoke/", import.meta.url), { recursive: true });
+  for (const [width, height, name] of [[1440, 900, "blog-desktop.png"], [1024, 900, "blog-1024.png"], [768, 900, "blog-768.png"], [375, 812, "blog-375.png"]]) {
     await client.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 768 });
     await client.send("Page.navigate", { url: `${baseUrl}/articulos/` });
     await delay(300);
@@ -319,14 +320,76 @@ try {
       await document.fonts.ready;
     })()`);
     const screenshot = await client.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
-    writeFileSync(new URL(`../evidence/${name}`, import.meta.url), Buffer.from(screenshot.data, "base64"));
+    writeFileSync(new URL(`../tmp/browser-smoke/${name}`, import.meta.url), Buffer.from(screenshot.data, "base64"));
+    archiveViewports.push(await evaluate(client, `(() => ({
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      columns: getComputedStyle(document.querySelector(".article-grid")).gridTemplateColumns.split(" ").length,
+      cards: document.querySelectorAll("[data-article-card]").length,
+      searchWidth: Math.round(document.querySelector(".articles-search").getBoundingClientRect().width)
+    }))()`));
   }
   await client.send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await client.send("Page.navigate", { url: `${baseUrl}/articulos/` });
+  await delay(350);
+  const archive = await evaluate(client, `(async () => {
+    const images = [...document.images];
+    const initiallyLazy = images.every((image) => image.loading === "lazy" && image.width === 480 && image.height === 270);
+    for (const image of images) image.loading = "eager";
+    const imagesLoaded = (await Promise.allSettled(images.map((image) => image.decode()))).every((result) => result.status === "fulfilled");
+    const search = document.querySelector("[data-article-search]");
+    const chips = [...document.querySelectorAll("[data-article-category]")];
+    const presence = chips.find((chip) => chip.textContent.trim() === "Presencia digital");
+    presence?.click();
+    const categoryFilter = presence?.getAttribute("aria-pressed") === "true"
+      && document.querySelectorAll("[data-article-card]:not([hidden])").length === 1;
+    search.value = "sin resultados codex";
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+    const noResults = !document.querySelector("[data-article-empty]").hidden
+      && document.querySelector("[data-article-empty]").textContent.includes("No se encontraron artículos");
+    search.value = "";
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+    chips.find((chip) => chip.textContent.trim() === "Todos")?.click();
+    const allRestored = document.querySelectorAll("[data-article-card]:not([hidden])").length === ${blogArticles.length}
+      && document.querySelector("[data-article-empty]").hidden;
+    const header = document.querySelector(".articles-header");
+    const searchRect = search.getBoundingClientRect();
+    const logoRect = header.querySelector(".articles-header__brand").getBoundingClientRect();
+    const footer = document.querySelector(".articles-footer");
+    const footerSocial = [...footer.querySelectorAll(".articles-footer__social a")];
+    const footerLinks = [...footer.querySelectorAll(".articles-footer__links a")].map((link) => link.textContent.trim());
+    const columns = getComputedStyle(document.querySelector(".article-grid")).gridTemplateColumns.split(" ").length;
+    const cardLinks = [...document.querySelectorAll(".article-card__link")];
+    const destinations = cardLinks.map((link) => new URL(link.href).pathname);
+    const localLinks = [...document.querySelectorAll('main a[href]')].filter((link) => new URL(link.href).origin === location.origin);
+    const linksAvailable = (await Promise.all([...new Set(localLinks.map((link) => link.href.split("#")[0]))].map((url) => fetch(url))))
+      .every((response) => response.ok);
+    return {
+      h1: document.querySelectorAll("h1").length,
+      heading: document.querySelector("h1")?.textContent.trim(),
+      cardCount: cardLinks.length,
+      categories: chips.map((chip) => chip.textContent.trim()),
+      columns,
+      destinations,
+      labels: cardLinks.every((link) => link.getAttribute("aria-label")?.startsWith("Leer artículo")),
+      responsiveImages: images.every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
+      altText: images.every((image) => image.alt.trim()),
+      initiallyLazy, imagesLoaded, linksAvailable,
+      categoryFilter, noResults, allRestored,
+      searchLabel: document.querySelector('label[for="article-search"]')?.textContent.includes("Buscar artículos"),
+      searchFullWidth: searchRect.width >= 280,
+      logoCentered: Math.abs((logoRect.left + logoRect.width / 2) - (innerWidth / 2)) < 2,
+      footerHeight: footer.getBoundingClientRect().height,
+      socialLabels: footerSocial.map((link) => link.getAttribute("aria-label")),
+      footerLinks,
+      fits: document.documentElement.scrollWidth === document.documentElement.clientWidth
+    };
+  })()`);
   await client.send("Page.navigate", { url: `${baseUrl}/articulos/google-workspace-para-docentes/` });
   await delay(350);
   await evaluate(client, `(async () => { for (const image of document.images) image.loading = "eager"; await Promise.all([...document.images].map((image) => image.decode())); })()`);
   const articleScreenshot = await client.send("Page.captureScreenshot", { format: "png", captureBeyondViewport: true });
-  writeFileSync(new URL("../evidence/article-video.png", import.meta.url), Buffer.from(articleScreenshot.data, "base64"));  for (const width of [320, 1440]) {
+  writeFileSync(new URL("../tmp/browser-smoke/article-video.png", import.meta.url), Buffer.from(articleScreenshot.data, "base64"));  for (const width of [320, 1440]) {
     await client.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     for (const path of ["", ...blogArticles.map(({ slug }) => `${slug}/`)]) {
       await client.send("Page.navigate", { url: `${baseUrl}/articulos/${path}` });
@@ -372,7 +435,7 @@ try {
     || !page.altText || !page.imagesLoaded || !page.iconsAvailable || page.iconCount !== 5
     || !page.linksAvailable || !page.logo || !page.fits
     || (page.path ? page.back !== "../" || page.planLinks !== 2
-      : page.cardCount !== 8 || !page.labels || !page.responsiveImages || page.columns !== (page.width < 768 ? 1 : 2) || page.cardDestinations.some((path, index) => !path.endsWith(`/${blogArticles[index].slug}/`)))
+      : page.cardCount !== blogArticles.length || !page.labels || !page.responsiveImages || page.columns !== (page.width < 768 ? 1 : page.width >= 1200 ? 4 : 2) || page.cardDestinations.some((path, index) => !path.endsWith(`/${blogArticles[index].slug}/`)))
     || page.video !== null);
 
   await client.send("Page.navigate", { url: `${baseUrl}/gracias/` });
@@ -446,6 +509,23 @@ try {
     || !siteChecks.netlifyForm.phoneValid
     || !siteChecks.netlifyForm.phoneRejectsInvalid
     || blogFailed
+    || archive.h1 !== 1
+    || archive.heading !== "Artículos y recursos"
+    || archive.cardCount !== blogArticles.length
+    || archive.categories.join("|") !== ["Todos", "Estrategia educativa", "Desarrollo profesional", "Herramientas prácticas", "Uso responsable de IA", "Plataformas educativas", "Creación de contenido", "Evaluación educativa", "Presencia digital"].join("|")
+    || archive.columns !== 4
+    || !archive.labels || !archive.responsiveImages || !archive.altText || !archive.initiallyLazy
+    || !archive.imagesLoaded || !archive.linksAvailable
+    || !archive.categoryFilter || !archive.noResults || !archive.allRestored
+    || !archive.searchLabel || !archive.searchFullWidth || !archive.logoCentered
+    || archive.footerHeight < 335
+    || archive.socialLabels.length !== 3
+    || archive.footerLinks.join(",") !== "Inicio,Artículos,Información legal"
+    || !archive.fits
+    || archiveViewports.some((viewport) => viewport.width !== viewport.scrollWidth
+      || viewport.cards !== blogArticles.length
+      || viewport.columns !== (viewport.width < 768 ? 1 : viewport.width >= 1200 ? 4 : 2)
+      || viewport.searchWidth < (viewport.width < 768 ? viewport.width - 32 : 280))
     || zoomFailed
     || thanks.heading !== "Recibimos tu consulta"
     || thanks.robots !== "noindex, follow"
@@ -456,7 +536,7 @@ try {
     || client.errors.length
   ) exitCode = 1;
   if (failures.length) exitCode = 1;
-  console.log(JSON.stringify({ results, zoomResults: zoomResults.map(({ width, scrollWidth, viewport, offenders }) => ({ width, scrollWidth, viewport, offenders })), legal, privacyBeforeConsent, videoConsent, siteChecks, blogPages, thanks, notFound, consoleErrors: client.errors }, null, 2));
+  console.log(JSON.stringify({ results, zoomResults: zoomResults.map(({ width, scrollWidth, viewport, offenders }) => ({ width, scrollWidth, viewport, offenders })), legal, privacyBeforeConsent, videoConsent, siteChecks, archive, archiveViewports, blogPages, thanks, notFound, consoleErrors: client.errors }, null, 2));
   client.socket.close();
 } finally {
   chrome.kill();

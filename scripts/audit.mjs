@@ -119,8 +119,8 @@ assert(
 );
 assert(
   digitalProductsSection.includes("card-motion")
-    && readFileSync(join(root, "js/plans.js"), "utf8").includes("IntersectionObserver")
-    && readFileSync(join(root, "css/sections/plans.css"), "utf8").includes("prefers-reduced-motion: reduce"),
+    && readFileSync(join(root, "js/card-motion.js"), "utf8").includes("IntersectionObserver")
+    && readFileSync(join(root, "css/components/card-motion.css"), "utf8").includes("prefers-reduced-motion: reduce"),
   "Planes y otros productos comparten animación escalonada con IntersectionObserver y movimiento reducido."
 );
 assert(

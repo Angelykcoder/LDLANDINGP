@@ -245,6 +245,7 @@ document.roots.push(description, planStatus, institutionalTab, individualTab, di
 const window = { LD: {} };
 const context = vm.createContext({ window, document, console });
 vm.runInContext(readFileSync(join(root, "js/config.js"), "utf8"), context);
+vm.runInContext(readFileSync(join(root, "js/card-motion.js"), "utf8"), context);
 vm.runInContext(readFileSync(join(root, "js/plans.js"), "utf8"), context);
 vm.runInContext(readFileSync(join(root, "js/main.js"), "utf8"), context);
 

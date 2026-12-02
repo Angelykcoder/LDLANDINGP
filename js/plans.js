@@ -2,7 +2,6 @@
   "use strict";
 
   window.LD = window.LD || {};
-  var gridObservers = new WeakMap();
 
   function makeTextElement(tag, className, text) {
     var element = document.createElement(tag);
@@ -45,28 +44,6 @@
     card.appendChild(action);
 
     return card;
-  }
-
-  function animateGrid(grid) {
-    if (!grid) return;
-    grid.classList.remove("card-motion-grid--entering");
-    if (typeof window.IntersectionObserver !== "function") {
-      grid.classList.add("card-motion-grid--entering");
-      return;
-    }
-    var observer = gridObservers.get(grid);
-    if (!observer) {
-      observer = new window.IntersectionObserver(function (entries, instance) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("card-motion-grid--entering");
-          instance.unobserve(entry.target);
-        });
-      }, { threshold: 0.12 });
-      gridObservers.set(grid, observer);
-    }
-    observer.unobserve(grid);
-    observer.observe(grid);
   }
 
   function updateTabs(categoryKey) {
@@ -112,7 +89,7 @@
       if (productsStatus) productsStatus.textContent = "Mostrando otros productos y soluciones digitales.";
       updateTabs(categoryKey);
       if (animate) {
-        animateGrid(productsGrid);
+        window.LD.animateCardGrid(productsGrid);
       }
       if (typeof window.LD.applyWhatsAppLinks === "function") window.LD.applyWhatsAppLinks();
       return;
@@ -131,7 +108,7 @@
     updateTabs(categoryKey);
 
     if (animate) {
-      animateGrid(container);
+      window.LD.animateCardGrid(container);
     }
 
     if (typeof window.LD.applyWhatsAppLinks === "function") {

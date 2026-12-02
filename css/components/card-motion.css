@@ -1,0 +1,62 @@
+.card-motion {
+  transition: border-color var(--card-motion-duration) var(--card-motion-easing),
+    box-shadow var(--card-motion-duration) var(--card-motion-easing),
+    transform var(--card-motion-duration) var(--card-motion-easing);
+}
+
+.card-motion-grid--entering .card-motion {
+  animation: plan-card-enter var(--card-motion-entry-duration) var(--card-motion-easing) backwards;
+}
+
+.card-motion-grid--entering .card-motion:nth-child(2) {
+  animation-delay: var(--card-motion-stagger);
+}
+
+.card-motion-grid--entering .card-motion:nth-child(3) {
+  animation-delay: calc(var(--card-motion-stagger) * 2);
+}
+
+.card-motion-grid--entering .card-motion:nth-child(4) {
+  animation-delay: calc(var(--card-motion-stagger) * 3);
+}
+
+@keyframes plan-card-enter {
+  from {
+    transform: translateY(0.65rem);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-motion:hover {
+    border-color: #91b9e3;
+    box-shadow: 0 1.25rem 3rem rgb(18 75 134 / 14%);
+    transform: translateY(-0.25rem);
+  }
+}
+
+.card-motion:focus-within {
+  border-color: #91b9e3;
+  box-shadow: 0 1.25rem 3rem rgb(18 75 134 / 14%);
+  transform: translateY(-0.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-motion {
+    transition: none;
+  }
+
+  .card-motion-grid--entering .card-motion {
+    animation: none;
+  }
+
+  .card-motion:hover,
+  .card-motion:focus-within {
+    transform: none;
+  }
+}

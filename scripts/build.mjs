@@ -101,6 +101,43 @@ const blogIcons = (prefix) => `
   ${[16, 32, 48].map((size) => `<link rel="icon" type="image/png" sizes="${size}x${size}" href="${prefix}assets/icons/blog-favicon-${size}.png">`).join("\n  ")}
   <link rel="apple-touch-icon" sizes="180x180" href="${prefix}assets/icons/blog-apple-touch-icon.png">`;
 
+const archiveHeader = (prefix) => `
+  <header class="content-page__header blog-header articles-header">
+    <label class="articles-search" for="article-search">
+      <span class="sr-only">Buscar artículos</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7"></circle><path d="m16 16 4.2 4.2"></path></svg>
+      <input id="article-search" type="search" placeholder="Buscar artículos" autocomplete="off" data-article-search>
+    </label>
+    <a class="content-page__brand articles-header__brand" href="${prefix}" aria-label="${blogBrand}, inicio">
+      <img src="${prefix}${blogLogo}" alt="" width="463" height="140">
+    </a>
+    <a class="content-page__back articles-header__home" href="${prefix}">Inicio</a>
+  </header>`;
+
+const archiveFooter = (prefix) => `
+  <footer class="content-page__footer articles-footer">
+    <a class="articles-footer__brand" href="${prefix}" aria-label="${blogBrand}, inicio">
+      <img src="${prefix}${blogLogo}" alt="" width="463" height="140">
+    </a>
+    <nav class="articles-footer__social" aria-label="Redes sociales">
+      <a href="https://www.facebook.com/profile.php?id=61596493307760" target="_blank" rel="noopener noreferrer" aria-label="Facebook de WALED Innovations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1c0 6 4.4 11 10.1 11.9v-8.4h-3v-3.5h3V9.5c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.2h3.3l-.5 3.5h-2.8V24c5.8-.9 10.2-5.9 10.2-11.9Z"></path></svg>
+      </a>
+      <a href="https://www.instagram.com/waled.oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de WALED Innovations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2Zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"></path><circle cx="17.4" cy="6.7" r="1.2"></circle></svg>
+      </a>
+      <a href="https://www.tiktok.com/@waled_innovations?lang=es" target="_blank" rel="noopener noreferrer" aria-label="TikTok de WALED Innovations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 8.1a7 7 0 0 1-4.1-1.4v8.1a5.8 5.8 0 1 1-5.8-5.8c.4 0 .8 0 1.2.1v3.2a2.7 2.7 0 1 0 1.5 2.5V2.5h3.2a6.8 6.8 0 0 0 4 4.5Z"></path></svg>
+      </a>
+    </nav>
+    <nav class="articles-footer__links" aria-label="Enlaces del sitio">
+      <a href="${prefix}">Inicio</a>
+      <a href="${prefix}articulos/" aria-current="page">Artículos</a>
+      <a href="${prefix}legal/">Información legal</a>
+    </nav>
+    <p>© 2026 WALED Innovations</p>
+  </footer>`;
+
 const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body }) => `<!doctype html>
 <html lang="es-GT">
 <head>
@@ -121,7 +158,7 @@ const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body 
 </head>
 <body class="content-page blog-page ${bodyClass}">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="content-page__header blog-header">
+  ${bodyClass === "blog-index" ? archiveHeader(prefix) : `<header class="content-page__header blog-header">
     <a class="content-page__brand" href="${prefix}" aria-label="${blogBrand}, inicio">
       <img src="${prefix}${blogLogo}" alt="" width="463" height="140">
     </a>
@@ -129,36 +166,39 @@ const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body 
       <a class="content-page__back" href="${prefix}">Inicio</a>
       ${type === "article" ? '<a class="content-page__back" href="../">Todos los artículos</a>' : ""}
     </nav>
-  </header>
+  </header>`}
   ${body}
-  <footer class="content-page__footer blog-footer">
+  ${bodyClass === "blog-index" ? archiveFooter(prefix) : `<footer class="content-page__footer blog-footer">
     <p>© ${publicationDate.slice(0, 4)} ${blogBrand}</p>
     <a href="${prefix}legal/">Información legal</a>
-  </footer>
+  </footer>`}
+  <script src="${prefix}js/card-motion.js" defer></script>
+  ${bodyClass === "blog-index" ? `<script src="${prefix}js/articles.js" defer></script>` : ""}
   <script src="${prefix}js/main.js" defer></script>
 </body>
 </html>`;
 
 const renderIndex = () => {
+  const categories = ["Estrategia educativa", "Desarrollo profesional", "Herramientas prácticas", "Uso responsable de IA", "Plataformas educativas", "Creación de contenido", "Evaluación educativa", "Presencia digital"]
+    .filter((category) => articles.some((article) => article.category === category));
+  const categoryButtons = ["Todos", ...categories].map((category, index) => `
+    <button class="articles-category__chip${index === 0 ? " is-active" : ""}" type="button" data-article-category="${escapeText(category)}" aria-pressed="${index === 0}">${escapeText(category)}</button>`).join("");
   const cards = articles.map((article, index) => `
-    <article class="article-card">
+    <article class="article-card card-motion" data-article-card data-category="${escapeText(article.category)}" data-search="${escapeText(`${article.title} ${article.description} ${article.category}`)}">
       <a class="article-card__link" href="${article.slug}/"
         aria-label="Leer artículo: ${escapeText(article.shortTitle)}">
       <div class="article-card__image">
         <img src="../img/${cardImage(article, 480)}"
           srcset="../img/${cardImage(article, 480)} 480w, ../img/${cardImage(article, 960)} 960w"
-          sizes="(max-width: 36rem) calc(100vw - 2rem), (max-width: 78rem) calc((97vw - 2rem) / 2), 36.75rem"
-          alt="${escapeText(article.imageAlt)}" width="480" height="270" decoding="async"${index === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>
+          sizes="(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74.99rem) calc((100vw - 4rem) / 2), (100vw - 8.5rem) / 4"
+          alt="${escapeText(article.imageAlt)}" width="480" height="270" decoding="async" loading="lazy">
       </div>
       <div class="article-card__body">
+        <p class="article-card__category">${escapeText(article.category)}</p>
         <h2>${escapeText(article.shortTitle)}</h2>
-        <p class="article-card__description">${escapeText(article.description)}</p>
         <div class="article-card__footer">
-          <div class="article-card__details">
-            <p class="article-card__category">${escapeText(article.category)}</p>
-            <p class="article-card__meta">${escapeText(article.readingTime)}</p>
-          </div>
-          <span class="article-card__cta" aria-hidden="true">Leer artículo</span>
+          <span>WALED Innovations</span>
+          <span>${escapeText(article.readingTime)}</span>
         </div>
       </div>
       </a>
@@ -177,7 +217,13 @@ const renderIndex = () => {
       <h1>Artículos y recursos</h1>
       <p class="content-page__lead">${description}</p>
     </header>
-    <div class="article-grid">${cards}</div>
+    <nav class="articles-category" aria-label="Filtrar artículos por categoría">
+      <div class="articles-category__scroll">${categoryButtons}</div>
+    </nav>
+    <section class="article-grid" aria-label="Artículos publicados" data-articles-grid>
+      ${cards}
+    </section>
+    <p class="articles-empty" data-article-empty aria-live="polite" hidden>No se encontraron artículos</p>
   </main>` });
 };
 
