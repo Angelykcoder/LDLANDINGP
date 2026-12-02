@@ -112,8 +112,8 @@ assert(
   "La sección contiene únicamente los dos productos comerciales solicitados y sus claves de contacto."
 );
 assert(
-  digitalProductsSection.includes('src="img/school-website-campus.jpg"')
-    && digitalProductsSection.includes('src="img/virtual-learning.jpg"')
+  digitalProductsSection.includes('src="img/producto-pagina-web-colegio-campus.jpg"')
+    && digitalProductsSection.includes('src="img/producto-plataforma-moodle.jpg"')
     && (digitalProductsSection.match(/<img /g) || []).length === 2,
   "Las dos tarjetas cargan imágenes fotográficas locales de servicios educativos."
 );

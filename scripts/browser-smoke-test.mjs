@@ -356,7 +356,7 @@ try {
           responsiveImages: [...document.querySelectorAll(".article-card img")].every((image) => image.srcset.includes("480w") && image.srcset.includes("960w")),
           altText: images.filter((image) => image.closest("main")).every((image) => image.alt.trim()),
           imagesLoaded, iconsAvailable, iconCount: icons.length, linksAvailable,
-          logo: document.querySelector(".blog-header img")?.getAttribute("src").endsWith("/img/waled-logo-horizontal.svg"),
+          logo: document.querySelector(".blog-header img")?.getAttribute("src").endsWith("/img/marca-waled-logo-horizontal.svg"),
           fits: document.documentElement.scrollWidth === viewport,
           video: video ? video.loading === "lazy" && video.src === "https://www.youtube-nocookie.com/embed/iAxIAK0i0DI"
             && video.title.includes("Google Classroom") && video.getBoundingClientRect().right <= viewport

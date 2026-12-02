@@ -6,7 +6,7 @@
 - Verificar lineamientos de uso de los logos de Microsoft y Google; se restauraron desde los recursos proporcionados en el PDF.
 - Confirmar datos y condiciones comerciales de las respuestas frecuentes antes de publicarlas.
 - Ejecutar pruebas manuales en NVDA, VoiceOver y TalkBack con hardware compatible; Lighthouse alcanzó 100 en accesibilidad y las interacciones de teclado están automatizadas, pero esto no equivale a conformidad WCAG completa.
-- Confirmar la fuente y licencia de `img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif`.
+- Confirmar la fuente y licencia de `img/inicio-profesora-en-aula.avif`.
 - Configurar la URL definitiva de Moodle en `moodleUrl` dentro de `js/config.js`.
 
 ## Bloqueos de publicación identificados en la auditoría final
@@ -23,5 +23,5 @@
 - Sustituir el acceso genérico a WhatsApp Web por el número empresarial internacional cuando esté disponible.
 - Recopilar Core Web Vitals de campo después del lanzamiento, en especial INP; las métricas actuales son únicamente de laboratorio.
 - Diseñar una imagen social dedicada de 1200 × 630 px si se desea una composición de marca; el build utiliza por ahora una fotografía JPEG existente de 1200 × 800 px.
-- Optimizar o convertir a WebP/AVIF las imágenes secundarias señaladas por Lighthouse, especialmente `contenido-multimedia.jpg` y los PNG de Office/Google, conservando fidelidad y licencias.
+- Optimizar o convertir a WebP/AVIF las imágenes secundarias señaladas por Lighthouse, especialmente `docente-contenido-multimedia.jpg` y los PNG de Office/Google, conservando fidelidad y licencias.
 - Mejorar el LCP móvil de laboratorio: la medición actual bajó de 3.2 s a 2.7 s, pero sigue por encima del objetivo estable de 2.5 s. El recurso LCP es AVIF de 21 KB, tiene dimensiones, `fetchpriority="high"` y precarga explícita; falta medir el deploy con compresión real y estudiar una ruta crítica CSS sin introducir regresiones visuales.

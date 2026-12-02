@@ -26,16 +26,16 @@ const copy = (source, destination = source) => {
 };
 ["404.html", "css", "js", "assets", "legal", "gracias"].forEach((entry) => copy(entry));
 [
-  "img/waled-logo-horizontal.svg", "img/waled-logo-vertical-color.png",
-  "img/school-website-campus.jpg", "img/virtual-learning.jpg",
-  "img/office365-que-es-para-que-sirve.png", "img/google-workspace-apps.png",
-  "img/contenido-multimedia.jpg", "img/ia-aplicada.jpg",
-  "img/joven-profesora-rubia-usando-laptop-pie-jardin-infantes_839833-9717.avif",
+  "img/marca-waled-logo-horizontal.svg", "img/marca-waled-logo-vertical-color.png",
+  "img/producto-pagina-web-colegio-campus.jpg", "img/producto-plataforma-moodle.jpg",
+  "img/marca-microsoft-office-apps.png", "img/marca-google-workspace-apps.png",
+  "img/docente-contenido-multimedia.jpg", "img/producto-ia-aplicada.jpg",
+  "img/inicio-profesora-en-aula.avif",
   // Preserve URLs previously published as covers and responsive thumbnails.
-  "img/google-workspace.webp", "img/google-workspace-card-480.webp", "img/google-workspace-card-960.webp",
-  "img/microsoft-office.webp", "img/microsoft-office-card-480.webp", "img/microsoft-office-card-960.webp",
-  "img/aula-virtual.webp", "img/aula-virtual-card-480.webp", "img/aula-virtual-card-960.webp",
-  "img/evaluacion-digital.webp", "img/evaluacion-digital-card-480.webp", "img/evaluacion-digital-card-960.webp"
+  "img/producto-google-workspace.webp", "img/producto-google-workspace-card-480.webp", "img/producto-google-workspace-card-960.webp",
+  "img/producto-microsoft-office.webp", "img/producto-microsoft-office-card-480.webp", "img/producto-microsoft-office-card-960.webp",
+  "img/producto-aula-virtual.webp", "img/producto-aula-virtual-card-480.webp", "img/producto-aula-virtual-card-960.webp",
+  "img/producto-evaluacion-digital.webp", "img/producto-evaluacion-digital-card-480.webp", "img/producto-evaluacion-digital-card-960.webp"
 ].forEach((entry) => copy(entry));
 
 const cardImage = (article, width) => article.image.replace(/\.[^.]+$/, `-card-${width}.webp`);
@@ -75,9 +75,9 @@ stylesheetLinks.slice(1).forEach((match) => { productionHtml = productionHtml.re
 
 if (siteUrl) {
   const pageUrl = `${siteUrl}/`;
-  const socialImageUrl = `${siteUrl}/img/ia-aplicada.jpg`;
+  const socialImageUrl = `${siteUrl}/img/producto-ia-aplicada.jpg`;
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Waled Innovations", url: pageUrl, logo: `${siteUrl}/img/waled-logo-horizontal.svg`, sameAs: ["https://www.facebook.com/profile.php?id=61596493307760", "https://www.instagram.com/waled.oficial/", "https://www.tiktok.com/@waled_innovations?lang=es"] },
+    { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Waled Innovations", url: pageUrl, logo: `${siteUrl}/img/marca-waled-logo-horizontal.svg`, sameAs: ["https://www.facebook.com/profile.php?id=61596493307760", "https://www.instagram.com/waled.oficial/", "https://www.tiktok.com/@waled_innovations?lang=es"] },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: pageUrl, name: "Tecnología educativa y soluciones digitales | Waled Innovations", inLanguage: "es-GT", publisher: { "@id": `${siteUrl}/#organization` } },
     { "@type": "Service", "@id": `${siteUrl}/#service`, name: "Capacitación digital docente", serviceType: "Capacitación en herramientas digitales para docentes", provider: { "@id": `${siteUrl}/#organization` }, areaServed: { "@type": "Country", name: "Guatemala" }, audience: [{ "@type": "EducationalAudience", educationalRole: "teacher" }, { "@type": "BusinessAudience", audienceType: "Instituciones educativas" }] },
     { "@type": "Service", "@id": `${siteUrl}/#school-websites`, name: "Páginas web a la medida", description: "Creamos sitios web profesionales y personalizados para instituciones educativas, adaptados a la identidad, necesidades y objetivos de cada colegio.", serviceType: "Desarrollo de páginas web para colegios", provider: { "@id": `${siteUrl}/#organization` }, areaServed: { "@type": "Country", name: "Guatemala" }, audience: { "@type": "EducationalOrganization" } },
@@ -93,7 +93,7 @@ if (siteUrl) {
 
 
 const blogBrand = "WALED Innovations";
-const blogLogo = "img/waled-logo-horizontal.svg";
+const blogLogo = "img/marca-waled-logo-horizontal.svg";
 const blogTitle = `Artículos de tecnología educativa | ${blogBrand}`;
 
 const blogIcons = (prefix) => `

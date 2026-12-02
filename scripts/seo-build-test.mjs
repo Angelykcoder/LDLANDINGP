@@ -48,7 +48,7 @@ try {
   assert(sitemap.includes("<loc>https://example.com/articulos/</loc>"), "El sitemap contiene la página de artículos.");
   assert(articles.length === 8, "El manifiesto editorial contiene ocho artículos.");
   assert(articlesHtml.includes('<meta charset="utf-8">') && (articlesHtml.match(/aria-label="Leer artículo:/g) || []).length === articles.length && (articlesHtml.match(/Leer artículo<\/span>/g) || []).length === articles.length && !hasDamagedText(articlesHtml), "El índice conserva sus ocho enlaces acentuados en UTF-8.");
-  assert(articlesHtml.includes("img/waled-logo-horizontal.svg"), "El índice usa el logo horizontal del inicio de WALED Innovations.");
+  assert(articlesHtml.includes("img/marca-waled-logo-horizontal.svg"), "El índice usa el logo horizontal del inicio de WALED Innovations.");
   for (const [filename, size] of [[ "blog-favicon-16.png", 16 ], [ "blog-favicon-32.png", 32 ], [ "blog-favicon-48.png", 48 ], [ "blog-apple-touch-icon.png", 180 ]]) {
     const image = readFileSync(join(root, "dist", "assets", "icons", filename));
     assert(articlesHtml.includes(filename) && image.readUInt32BE(16) === size && image.readUInt32BE(20) === size, `${filename} se publica y tiene las dimensiones declaradas.`);
@@ -67,7 +67,7 @@ try {
     assert((articleHtml.match(/<h1\b/g) || []).length === 1, `${article.slug} conserva un H1 único.`);
     assert(articleHtml.includes('<meta charset="utf-8">') && articleHtml.includes(">Todos los artículos</a>") && !hasDamagedText(articleHtml), `${article.slug} conserva sus textos en UTF-8.`);
     assert(articleHtml.includes('href="../../#planes"'), `${article.slug} enlaza a los planes reales.`);
-    assert(articleHtml.includes('<a class="content-page__brand" href="../../"') && articleHtml.includes('src="../../img/waled-logo-horizontal.svg"'), `${article.slug} enlaza el mismo logo horizontal de inicio desde la ruta anidada.`);
+    assert(articleHtml.includes('<a class="content-page__brand" href="../../"') && articleHtml.includes('src="../../img/marca-waled-logo-horizontal.svg"'), `${article.slug} enlaza el mismo logo horizontal de inicio desde la ruta anidada.`);
     assert(articleHtml.includes('href="../../assets/icons/blog-favicon.ico"') && articleHtml.includes('href="../../assets/icons/blog-apple-touch-icon.png"'), `${article.slug} resuelve los favicons de marca desde su ruta anidada.`);
     assert(sitemap.includes(`<loc>${articleUrl}</loc>`), `${article.slug} está incluido en el sitemap.`);
     assert(articleWords >= 900 && articleWords <= 1400, `${article.slug} conserva profundidad editorial de 900 a 1,400 palabras.`);
@@ -75,7 +75,7 @@ try {
   const pillarHtml = readFileSync(join(root, "dist", "articulos", "innovacion-tecnologica-educacion", "index.html"), "utf8");
   articles.slice(1).forEach((article) => assert(pillarHtml.includes(`../${article.slug}/`), `El artículo pilar enlaza ${article.slug}.`));
   assert(robots.includes("Sitemap: https://example.com/sitemap.xml"), "robots.txt anuncia el sitemap.");
-  assert(existsSync(join(root, "dist", "img", "ia-aplicada.jpg")), "La imagen social existe en producción.");
+  assert(existsSync(join(root, "dist", "img", "producto-ia-aplicada.jpg")), "La imagen social existe en producción.");
 } finally {
   runBuild(process.env);
 }

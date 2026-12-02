@@ -19,7 +19,7 @@
 ## Fase 2: base y secciones
 
 - **Jerarquía del hero:** usar una sans del sistema, encabezado ajustado para mantener el CTA visible, párrafo directo y CTA azul.
-- **Fotografía:** usar `istockphoto-1366724990-612x612.jpg` en el hero y `istockphoto-1329104242-612x612.jpg` en la sección de capacitación. Son imágenes ilustrativas de docentes; no se presentan como clientes ni testimonios.
+- **Fotografía:** `docente-istockphoto-1366724990.jpg` y `docente-istockphoto-1329104242.jpg` se conservan como recursos ilustrativos de docentes; no se presentan como clientes ni testimonios.
 - **Movimiento:** no animar los elementos decorativos; los controles solo dan feedback breve al presionar y se respeta `prefers-reduced-motion`.
 - **Problemas y aprendizaje:** conservar los grupos solicitados en tarjetas claras con bordes discretos; colocar los logos restaurados dentro de sus temas correspondientes.
 - **Preguntas frecuentes:** usar `<details>` y `<summary>` nativos para interacción accesible sin JavaScript adicional.
