@@ -78,6 +78,12 @@
 - HSTS queda retirado de la configuración hasta verificar el dominio definitivo, HTTPS y la estrategia de subdominios; no se usa `preload`.
 - Lighthouse final: móvil 98/100/100/100 y escritorio 100/100/100/100. Los detalles y límites se registran en `docs/QA_PRIORIDAD_MEDIA.md`.
 
+## Medición de Google — 2 de diciembre de 2026
+
+- Se integra el contenedor `GTM-TJ643F39` indicado en el correo mediante `js/google-tag.js`, cargado en páginas públicas y también en páginas `noindex` para mantener el etiquetado uniforme.
+- El ID tiene formato de Google Tag Manager (`GTM-`), no el formato de propiedad de Google Analytics (`G-`). El correo lo denomina Google tag, pero el fragmento no incluye un comando `config` con un ID `G-`; la medición concreta dependerá de los tags configurados dentro del contenedor GTM.
+- La política CSP permite el cargador de GTM y los endpoints habituales de Google Analytics. La carga es de terceros y debe reflejarse en la futura política de privacidad; confirmar el contenedor y las etiquetas publicadas desde Google Tag Manager.
+
 ## Decisiones comerciales para coherencia legal
 
 - El expediente v0.3 sustituye la decisión anterior: el paquete Integral institucional incluye una conferencia grupal semanal por institución mediante Google Meet.

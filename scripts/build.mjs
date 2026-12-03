@@ -104,6 +104,7 @@ const blogIcons = (prefix) => `
 const blogPage = ({ prefix, title, description, type, metadata, bodyClass, body }) => `<!doctype html>
 <html lang="es-GT">
 <head>
+  <script defer src="${prefix}js/google-tag.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fa">
